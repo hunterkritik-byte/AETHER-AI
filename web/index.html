@@ -53,14 +53,38 @@ main{max-width:1000px;margin:auto;padding:28px 18px 64px}.top{display:flex;align
 <footer>AETHER AI · Experimental research software · Not a production security scanner or autonomous agent</footer>
 </main>
 <script>
-const API_BASE="https://aether-ai-api-zcaq.onrender.com";const promptBox=document.querySelector("#prompt"),send=document.querySelector("#send"),statusBox=document.querySelector("#status"),responseBox=document.querySelector("#response"),count=document.querySelector("#count");
-function update(){count.textContent=promptBox.value.length+" / 4000";send.disabled=!promptBox.value.trim()||send.dataset.busy==="1";send.textContent=send.dataset.busy==="1"?"Generating…":"Generate"}
+const API_BASE="https://aether-ai-api-zcaq.onrender.com";
+const promptBox=document.querySelector("#prompt"),send=document.querySelector("#send"),statusBox=document.querySelector("#status"),responseBox=document.querySelector("#response"),count=document.querySelector("#count");
+let modelReady=false;
+function update(){count.textContent=promptBox.value.length+" / 4000";send.disabled=!modelReady||!promptBox.value.trim()||send.dataset.busy==="1";send.textContent=send.dataset.busy==="1"?"Generating…":modelReady?"Generate":"Model not ready"}
+async function checkHealth(){
+ try{
+  const res=await fetch(API_BASE+"/healthz",{cache:"no-store"});
+  if(!res.ok)throw Error("Health check returned HTTP "+res.status);
+  const data=await res.json();
+  modelReady=data.model_loaded===true;
+  if(modelReady){statusBox.textContent="AETHER model is loaded and ready. You can generate a response.";statusBox.className="status ok"}
+  else{statusBox.textContent="API is online, but no trained AETHER checkpoint is installed yet. Generation is paused until model training and checkpoint installation are complete.";statusBox.className="status"}
+ }catch(e){modelReady=false;statusBox.textContent="AETHER API is temporarily unavailable: "+String(e.message||e);statusBox.className="status bad"}
+ update();
+}
 promptBox.addEventListener("input",update);
-document.querySelector("#clear").addEventListener("click",()=>{promptBox.value="";responseBox.textContent="Waiting for an inference API connection…";statusBox.textContent="Prompt cleared.";statusBox.className="status";update()});
-send.addEventListener("click",async()=>{const url=API_BASE+"/generate";
-send.dataset.busy="1";update();statusBox.textContent="Sending request to the configured AETHER backend…";statusBox.className="status";
-try{const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:promptBox.value,max_new_tokens:120,temperature:0.8})});if(!res.ok){const error=await res.json().catch(()=>({}));throw Error(error.detail||("Backend returned HTTP "+res.status))}const data=await res.json();if(typeof data.text!=="string")throw Error("Expected JSON response with a string 'text' field.");responseBox.textContent=data.text;statusBox.textContent="Response received from the configured backend.";statusBox.className="status ok"}catch(e){const message=String(e.message||e);if(message.includes("no trained checkpoint")||message.includes("checkpoint is not installed")||message.includes("checkpoint_missing")){statusBox.textContent="AETHER API is reachable, but the model has not been trained and installed yet. The website and API are working; text generation will be enabled after a checkpoint is added.";statusBox.className="status"}else{statusBox.textContent="Could not contact AETHER API: "+message+" Check the service status and try again.";statusBox.className="status bad"}}finally{send.dataset.busy="0";update()}});
-fetch(API_BASE+"/healthz").then(r=>r.json()).then(d=>{statusBox.textContent=d.model_loaded?"AETHER model is loaded and ready.":"API online. Model checkpoint is not installed yet; inference will activate after training.";statusBox.className="status "+(d.model_loaded?"ok":"")}).catch(()=>{statusBox.textContent="API is starting or temporarily unavailable. Try again shortly.";statusBox.className="status bad"});update();
+document.querySelector("#clear").addEventListener("click",()=>{promptBox.value="";responseBox.textContent="Waiting for a model to become ready…";statusBox.textContent=modelReady?"Prompt cleared.":"Prompt cleared. Model checkpoint is not installed yet.";statusBox.className="status";update()});
+send.addEventListener("click",async()=>{
+ if(!modelReady)return;
+ send.dataset.busy="1";update();statusBox.textContent="Sending request to AETHER…";statusBox.className="status";
+ try{
+  const res=await fetch(API_BASE+"/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:promptBox.value,max_new_tokens:120,temperature:0.8})});
+  const data=await res.json().catch(()=>({}));
+  if(!res.ok)throw Error(data.detail||("Backend returned HTTP "+res.status));
+  if(typeof data.text!=="string")throw Error("Backend returned an invalid response.");
+  responseBox.textContent=data.text;statusBox.textContent="Response received from AETHER.";statusBox.className="status ok";
+ }catch(e){const message=String(e.message||e);statusBox.textContent="Generation failed: "+message;statusBox.className="status bad";await checkHealth()}
+ finally{send.dataset.busy="0";update()}
+});
+checkHealth();
+setInterval(checkHealth,15000);
+update();
 </script>
 </body>
 </html>
