@@ -1,0 +1,85 @@
+name: AETHER Remote GPU Training
+
+on:
+  workflow_dispatch:
+    inputs:
+      dataset_manifest:
+        description: Absolute path to a staged, approved dataset manifest on the GPU runner
+        required: true
+        type: string
+      steps:
+        description: Training steps (bounded)
+        required: true
+        default: "1000"
+        type: number
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aether-remote-training
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: [self-hosted, linux, x64, gpu]
+    timeout-minutes: 360
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+
+      - name: Verify GPU runtime
+        run: |
+          python --version
+          python -c "import torch; print('PyTorch:', torch.__version__); print('CUDA:', torch.cuda.is_available())"
+          python -c "import torch; assert torch.cuda.is_available(), 'This workflow requires a CUDA-enabled GPU runner'"
+
+      - name: Install project without replacing runner PyTorch
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . --no-deps
+
+      - name: Verify dataset provenance
+        id: provenance
+        env:
+          MANIFEST_PATH: \${{ inputs.dataset_manifest }}
+        run: |
+          python -m aether.dataset_manifest --manifest "$MANIFEST_PATH" > provenance.json
+          DATASET_PATH="$(python -c 'import json; print(json.load(open("provenance.json", encoding="utf-8"))["dataset_path"])')"
+          echo "dataset_path=$DATASET_PATH" >> "$GITHUB_OUTPUT"
+          mkdir -p artifacts
+          cp provenance.json artifacts/dataset-provenance.json
+
+      - name: Train model
+        env:
+          DATASET_PATH: \${{ steps.provenance.outputs.dataset_path }}
+          TRAIN_STEPS: \${{ inputs.steps }}
+        run: |
+          case "$TRAIN_STEPS" in
+            ''|*[!0-9]*) echo "steps must be an integer"; exit 1 ;;
+          esac
+          if [ "$TRAIN_STEPS" -lt 1 ] || [ "$TRAIN_STEPS" -gt 50000 ]; then
+            echo "steps must be between 1 and 50000"; exit 1
+          fi
+          aether-train \
+            --dataset "$DATASET_PATH" \
+            --steps "$TRAIN_STEPS" \
+            --device cuda \
+            --output artifacts/aether-checkpoint.pt
+
+      - name: Evaluate checkpoint
+        env:
+          DATASET_PATH: \${{ steps.provenance.outputs.dataset_path }}
+        run: |
+          aether-evaluate \
+            --checkpoint artifacts/aether-checkpoint.pt \
+            --dataset "$DATASET_PATH" \
+            --output artifacts/evaluation.json
+
+      - name: Upload experiment artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: aether-run-\${{ github.run_id }}-\${{ github.run_attempt }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 14
