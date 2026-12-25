@@ -29,11 +29,15 @@ def evaluate_checkpoint(
     batches: int = 20,
     batch_size: int = 16,
     device: str | None = None,
+    seed: int = 42,
 ) -> dict[str, object]:
     """Compute held-out next-token loss and perplexity."""
     if batches < 1 or batch_size < 1:
         raise ValueError("batches and batch_size must be positive")
 
+    torch.manual_seed(seed)
+    if torch.cuda.is_available():
+        torch.cuda.manual_seed_all(seed)
     selected_device = torch.device(
         device or ("cuda" if torch.cuda.is_available() else "cpu")
     )
@@ -77,6 +81,7 @@ def evaluate_checkpoint(
         "evaluation": {
             "task": "next_token_prediction",
             "batches": batches,
+            "seed": seed,
             "batch_size": batch_size,
             "mean_cross_entropy": mean_loss,
             "perplexity": math.exp(min(mean_loss, 80.0)),
@@ -98,6 +103,7 @@ def build_parser() -> argparse.ArgumentParser:
     parser.add_argument("--batches", type=int, default=20)
     parser.add_argument("--batch-size", type=int, default=16)
     parser.add_argument("--device", default=None)
+    parser.add_argument("--seed", type=int, default=42)
     return parser
 
 
@@ -109,6 +115,7 @@ def main() -> None:
         batches=args.batches,
         batch_size=args.batch_size,
         device=args.device,
+        seed=args.seed,
     )
     output = Path(args.output)
     output.parent.mkdir(parents=True, exist_ok=True)
