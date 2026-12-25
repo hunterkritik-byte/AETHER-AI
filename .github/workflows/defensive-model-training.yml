@@ -1,0 +1,119 @@
+name: AETHER Defensive Model Training
+
+on:
+  workflow_dispatch:
+    inputs:
+      steps:
+        description: Training steps for the small CPU starter experiment (1-5000)
+        required: true
+        default: "1000"
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: aether-defensive-training
+  cancel-in-progress: false
+
+jobs:
+  train:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out AETHER
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Validate training budget
+        env:
+          TRAIN_STEPS: ${{ inputs.steps }}
+        run: |
+          case "$TRAIN_STEPS" in
+            ''|*[!0-9]*) echo "steps must be an integer"; exit 1 ;;
+          esac
+          if [ "$TRAIN_STEPS" -lt 1 ] || [ "$TRAIN_STEPS" -gt 5000 ]; then
+            echo "steps must be between 1 and 5000"; exit 1
+          fi
+
+      - name: Install AETHER CPU runtime
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install torch --index-url https://download.pytorch.org/whl/cpu
+          python -m pip install -e . --no-deps
+
+      - name: Verify dataset provenance
+        run: |
+          aether-verify-dataset --manifest data/seed/manifest.json
+
+      - name: Train AETHER from random initialization
+        env:
+          TRAIN_STEPS: ${{ inputs.steps }}
+        run: |
+          mkdir -p artifacts
+          aether-train \
+            --dataset data/seed/defensive_instructions.txt \
+            --steps "$TRAIN_STEPS" \
+            --batch-size 8 \
+            --context-length 128 \
+            --embedding-dim 64 \
+            --num-heads 4 \
+            --num-layers 2 \
+            --dropout 0.1 \
+            --seed 42 \
+            --log-interval 100 \
+            --eval-batches 5 \
+            --device cpu \
+            --output artifacts/aether-defensive-starter.pt
+
+      - name: Evaluate held-out text prediction
+        run: |
+          aether-evaluate \
+            --checkpoint artifacts/aether-defensive-starter.pt \
+            --dataset data/seed/defensive_instructions.txt \
+            --batches 10 \
+            --batch-size 8 \
+            --seed 42 \
+            --device cpu \
+            --output artifacts/evaluation.json
+
+      - name: Write experiment metadata
+        env:
+          TRAIN_STEPS: ${{ inputs.steps }}
+          SOURCE_COMMIT: ${{ github.sha }}
+        run: |
+          python - <<'PY'
+          import json
+          import os
+          from pathlib import Path
+          metadata = {
+              "project": "AETHER AI",
+              "training_from_scratch": True,
+              "pretrained_weights": False,
+              "dataset_manifest": "data/seed/manifest.json",
+              "source_commit": os.environ["SOURCE_COMMIT"],
+              "training_steps": int(os.environ["TRAIN_STEPS"]),
+              "model_scale": "small CPU starter experiment",
+              "limitations": [
+                  "Synthetic starter corpus only; not a production cybersecurity model.",
+                  "Next-token perplexity is not a cybersecurity capability benchmark.",
+                  "A larger licensed dataset and broader task-specific evaluation are required."
+              ]
+          }
+          Path("artifacts/experiment.json").write_text(
+              json.dumps(metadata, indent=2) + "\n", encoding="utf-8"
+          )
+          PY
+
+      - name: Upload model and evaluation
+        uses: actions/upload-artifact@v4
+        with:
+          name: aether-defensive-starter-${{ github.run_id }}
+          path: artifacts/
+          if-no-files-found: error
+          retention-days: 14
