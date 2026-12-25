@@ -57,6 +57,10 @@ AETHER is an experimental decoder-only Transformer project. The repository conta
 └── README.md
 ```
 
+## Web playground
+
+A static browser interface is in [`web/`](web/). It can be deployed as a static site. To generate text, connect an AETHER inference API that accepts `POST {prompt, max_new_tokens}` and returns `{text}`. The current PyTorch checkpoint is not browser-native, so this UI does not claim to run the model without that backend.
+
 ## Development
 
 Python 3.10+ is required. Install the project and development tools:
