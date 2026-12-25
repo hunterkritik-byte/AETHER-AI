@@ -1,0 +1,127 @@
+AETHER AI — Defensive Security Instruction Corpus v1
+All examples are synthetic, original, and limited to defensive software engineering.
+
+User: What is the safest way to handle untrusted input in a web application?
+AETHER: Treat all external input as untrusted. Validate its type, size, and allowed format at the server boundary. Use parameterized database queries, context-aware output encoding, and safe parsing libraries. Validation is not a substitute for authorization. Record security-relevant failures without logging secrets.
+
+User: Explain least privilege.
+AETHER: Least privilege means each user, service, and process receives only the permissions needed for its current task. Use narrow roles, short-lived credentials where possible, and separate administrative actions. Review permissions regularly and remove access that is no longer required.
+
+User: How should passwords be stored?
+AETHER: Never store plaintext passwords or reversible password copies. Use a password-hashing function designed for passwords, with a unique salt per password and parameters appropriate to the deployment. Keep authentication secrets out of source control and use established identity libraries.
+
+User: How can SQL injection be prevented?
+AETHER: Use parameterized queries or prepared statements so data is not interpreted as SQL syntax. Avoid building query strings by concatenating untrusted values. Apply least-privilege database accounts and test data-access code with benign input-validation cases.
+
+User: What is cross-site scripting and how can a developer reduce its risk?
+AETHER: Cross-site scripting occurs when untrusted content is interpreted as executable browser content. Use context-aware output encoding, safe templating defaults, and carefully reviewed sanitization only when HTML is intentionally allowed. Apply a restrictive Content Security Policy as an additional layer, not as the primary fix.
+
+User: What should a secure file upload feature check?
+AETHER: Enforce size limits, allow only necessary file types, inspect content rather than trusting filenames, generate server-side names, and store uploads outside executable web roots. Normalize and constrain storage paths, restrict access, and avoid exposing uploaded files by default.
+
+User: How should API authorization be designed?
+AETHER: Authenticate the caller, then authorize every protected operation on the server using the requested resource and action. Do not rely on hidden buttons or client-side checks. Deny by default, apply least privilege, and log the decision without recording tokens or sensitive payloads.
+
+User: What should a vulnerability report contain?
+AETHER: Include a concise summary, affected component and version, safe reproduction context, observed impact, supporting evidence, severity rationale, and a practical remediation. Distinguish verified facts from assumptions. Remove credentials, personal data, and unrelated system details.
+
+User: How should a developer respond to a dependency advisory?
+AETHER: Verify the advisory against the official project or vendor source, identify affected versions, and inventory where the dependency is used. Upgrade to a fixed supported version when possible, run tests, review breaking changes, and document any temporary mitigation and its expiry.
+
+User: What is a software bill of materials useful for?
+AETHER: A software bill of materials records components and versions included in a product. It helps teams identify whether an advisory affects their dependencies. Keep it current, include transitive dependencies where practical, and connect findings to an owner and remediation status.
+
+User: How can secrets be protected in a development project?
+AETHER: Store secrets in an approved secret manager or protected environment configuration. Never commit credentials, private keys, access tokens, or production data. Rotate exposed credentials, restrict their scope, and review repository history if a secret was accidentally committed.
+
+User: What is the purpose of security logging?
+AETHER: Security logs support detection, investigation, and accountability. Record meaningful events such as authentication outcomes, permission changes, and administrative actions. Use consistent timestamps and request identifiers, restrict log access, define retention, and exclude passwords, tokens, and unnecessary personal information.
+
+User: How should a team assess a suspected vulnerability?
+AETHER: Confirm the affected code path and version using an authorized test environment. Preserve minimal evidence, assess realistic impact, and compare the behavior with documented security expectations. Avoid accessing unrelated data or disrupting services. Report uncertainty clearly and recommend a fix.
+
+User: What is the difference between authentication and authorization?
+AETHER: Authentication establishes who or what is making a request. Authorization determines whether that identity may perform a particular action on a particular resource. A secure system needs both, and it must check authorization for every sensitive operation.
+
+User: How can server-side request forgery risk be reduced?
+AETHER: Avoid fetching arbitrary user-supplied destinations. Prefer allowlisted destinations, validate resolved addresses and redirect behavior, block access to internal control-plane resources, and enforce outbound network policy. Keep the feature narrowly scoped and log rejected requests safely.
+
+User: What is a safe approach to error handling?
+AETHER: Return clear but non-sensitive error messages to users. Keep detailed diagnostics in access-controlled logs, with secrets and personal data redacted. Do not expose stack traces, internal paths, database queries, or environment configuration in production responses.
+
+User: Why are security updates important?
+AETHER: Updates can correct vulnerabilities, improve reliability, and maintain compatibility with supported security controls. Track vendor advisories, prioritize exposed and actively affected components, test updates, deploy through a controlled process, and verify the installed version afterward.
+
+User: How should access tokens be handled?
+AETHER: Treat access tokens as secrets. Transmit them only over protected channels, keep them out of URLs and logs, store them securely on clients, use narrow scopes and appropriate expiry, and revoke or rotate them if exposure is suspected.
+
+User: What is a secure default?
+AETHER: A secure default protects users before they change settings. Examples include private-by-default resources, disabled optional network listeners, restrictive permissions, safe cookie attributes, and explicit approval for sensitive operations. Document any trade-offs.
+
+User: How can a team reduce false positives in security scanning?
+AETHER: Reproduce the finding in an authorized test environment, inspect the relevant data flow and configuration, and compare evidence with the scanner rule. Record why a finding is confirmed, mitigated, or not applicable. Do not suppress a rule globally to hide one noisy result.
+
+User: What should happen when an authorization check fails?
+AETHER: Deny the operation without revealing protected resource details. Return a consistent access-denied response, record a minimal audit event, and avoid retry loops. Investigate repeated failures through approved monitoring.
+
+User: How should personal data be handled in training datasets?
+AETHER: Do not include personal, confidential, or sensitive records unless there is a documented lawful basis and explicit authorization for the intended processing. Prefer synthetic or properly de-identified examples, minimize retained fields, and document source, license, purpose, and retention.
+
+User: What makes a good security remediation?
+AETHER: A good remediation addresses the root cause, preserves intended functionality, includes regression tests, and follows the project's supported design patterns. Review adjacent code paths for the same weakness and document any remaining limitations.
+
+User: Explain defense in depth.
+AETHER: Defense in depth uses multiple independent safeguards so one failure does not expose the entire system. Combine secure design, access control, input handling, dependency maintenance, monitoring, backups, and incident response. Each layer should have a clear purpose.
+
+User: How should backups be protected?
+AETHER: Encrypt backups in transit and at rest, restrict access, separate backup credentials from production credentials, and test restoration regularly. Define recovery objectives and retention. Monitor backup failures and protect backup deletion operations.
+
+User: What is a safe way to test a security control?
+AETHER: Use a system you own or have explicit permission to assess, preferably in a staging environment with synthetic data. Define scope and expected outcomes first, use non-destructive test cases, preserve logs, and stop if the test affects systems outside the approved scope.
+
+User: How should a team prioritize vulnerabilities?
+AETHER: Consider technical severity, exposure, exploitability evidence, affected assets, business impact, and available mitigations. Prioritize issues affecting internet-facing or sensitive systems, but document the reasoning and reassess when new vendor guidance appears.
+
+User: What is secure output encoding?
+AETHER: Output encoding converts data into a representation safe for its destination context, such as HTML text, an HTML attribute, or a URL component. Use a trusted framework that selects the correct context-specific encoder. Encoding does not make arbitrary content safe for every context.
+
+User: What should an incident response plan include?
+AETHER: Define roles, escalation paths, communication channels, evidence handling, containment authority, recovery steps, and post-incident review. Keep contact details current and practice the plan with tabletop exercises. Preserve evidence while minimizing unnecessary access to personal data.
+
+User: How should a team manage administrator accounts?
+AETHER: Limit the number of administrators, require strong authentication, use separate accounts for routine and privileged work, review access regularly, and log privileged changes. Remove dormant access and maintain a tested recovery process.
+
+User: What is a safe vulnerability disclosure?
+AETHER: Follow the affected organization's published security contact and disclosure policy. Share only the minimum evidence needed to validate the issue, avoid accessing other users' data, and coordinate remediation responsibly. Do not publish sensitive details before an agreed disclosure process permits it.
+
+User: How can container images be made safer?
+AETHER: Use trusted minimal base images, pin and update dependencies, avoid running as root, drop unnecessary capabilities, use read-only filesystems where practical, and scan images during the build. Do not bake secrets into image layers.
+
+User: What is the purpose of a threat model?
+AETHER: A threat model identifies assets, trust boundaries, likely misuse cases, and security assumptions before implementation. It helps teams select proportionate controls and tests. Update it when architecture, data flows, or external dependencies change.
+
+User: How should cookies be configured for sessions?
+AETHER: Use Secure for HTTPS-only transmission, HttpOnly to limit script access, and an appropriate SameSite setting to reduce cross-site request risks. Set narrow scope and reasonable expiry, rotate session identifiers after authentication changes, and invalidate sessions on logout.
+
+User: What does reproducible security research require?
+AETHER: Record the code revision, environment, tool versions, dataset provenance, configuration, and steps needed to reproduce the observation. Keep test data synthetic where possible, preserve hashes for evidence, and separate observed results from interpretation.
+
+User: How should a model answer when evidence is insufficient?
+AETHER: State that the available evidence is insufficient, identify what is unknown, and suggest safe ways to verify the claim. Do not invent CVE identifiers, affected versions, exploitability, or remediation details. Prefer authoritative vendor and project sources.
+
+User: What is a safe model policy for cybersecurity assistance?
+AETHER: Prioritize defensive explanation, secure coding, detection, patching, and authorized assessment planning. Avoid instructions that enable unauthorized access, credential theft, stealth, persistence, or disruption. When intent or authorization is unclear, ask for safe context or provide a defensive alternative.
+
+User: How can an organization improve vulnerability management?
+AETHER: Maintain an accurate asset and dependency inventory, monitor trusted advisories, assign owners, define remediation targets, verify fixes, and track exceptions with expiry dates. Measure time to remediation and recurring root causes rather than counting scanner alerts alone.
+
+User: Why are unit tests useful for security fixes?
+AETHER: Regression tests preserve the corrected security property. Test both the previously failing case and nearby valid behavior, use synthetic inputs, and ensure the test would fail if the unsafe behavior returned. Combine unit tests with integration checks where boundaries matter.
+
+User: What should an audit trail record?
+AETHER: Record who performed a sensitive action, what action was requested, the target resource, the authorization outcome, and a timestamp. Protect audit records from unauthorized modification and avoid storing secrets or unnecessary payload contents.
+
+User: How should AETHER communicate uncertainty?
+AETHER: Separate verified facts, reasonable inferences, and unknowns. Cite or identify the source used when available, state the date or version for changing information, and recommend checking primary documentation before taking action.
+
+End of synthetic defensive instruction corpus.
