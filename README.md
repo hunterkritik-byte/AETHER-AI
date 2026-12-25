@@ -23,6 +23,9 @@ AETHER is an experimental decoder-only Transformer project. The repository conta
 | aether.model | Implemented | Decoder-only causal Transformer |
 | aether.data | Implemented | Text loading, train/validation split, next-token batches |
 | aether.train | Implemented | Training CLI and checkpoint saving |
+| aether.evaluate | Implemented | Held-out cross-entropy/perplexity reports with hashes and seed |
+| aether.dataset_manifest | Implemented | License/provenance approval and SHA-256 integrity gate |
+| Remote GPU workflow | Implemented | Manual dispatch on a trusted self-hosted GPU runner; artifacts retained 14 days |
 | GitHub Actions | Implemented | Ruff linting and CPU test suite |
 
 ## Repository layout
@@ -66,25 +69,20 @@ aether-train \\
   --output ./artifacts/aether-checkpoint.pt
 \`\`\`
 
-The trainer automatically selects CUDA when available, otherwise CPU. The checkpoint contains the model weights, model configuration, and basic run metadata. Large runs should use managed remote GPU compute; GitHub Actions is used here for source validation and small CPU tests, not large-scale model training.
+The trainer automatically selects CUDA when available, otherwise CPU. The checkpoint contains model weights, configuration, and run metadata. Generate a held-out report with `aether-evaluate --checkpoint ./artifacts/aether-checkpoint.pt --dataset ./data/research_corpus.txt`. Verify a provenance manifest before using a dataset with `aether-verify-dataset --manifest ./data/manifests/corpus.json`. The manual remote GPU workflow requires a trusted self-hosted GPU runner; see [remote training documentation](docs/REMOTE_TRAINING.md).
 
 ## Training data and licensing
 
 Dataset selection is a separate research responsibility. Record each dataset's source, license, permitted use, collection date, and preprocessing steps before using it. Do not commit private datasets, credentials, generated checkpoints, or large model artifacts to Git.
 
-## Roadmap
+## Research and evaluation
 
-- [x] Establish package structure and project configuration
-- [x] Implement byte-level tokenizer
-- [x] Implement randomly initialized causal Transformer
-- [x] Add train/validation data handling
-- [x] Add reproducible training CLI and checkpoint saving
-- [x] Add unit tests and GitHub Actions CI
-- [x] Add checkpoint loading and inference CLI
-- [ ] Add evaluation harness and experiment reports
-- [ ] Add dataset manifests and provenance checks
-- [ ] Add remote GPU training workflow and artifact storage
-- [ ] Research defensive security datasets and task-specific evaluations
+- [x] Add next-token evaluation reports (cross-entropy, perplexity, hashes, seed)
+- [x] Add dataset provenance manifests and SHA-256 verification
+- [x] Add manual remote GPU training workflow and expiring artifact storage
+- [x] Research defensive datasets and task-specific evaluation metrics
+
+See [dataset and evaluation research](docs/DATASETS_AND_EVALUATION.md) and [remote GPU training](docs/REMOTE_TRAINING.md). The current evaluator measures language-model text prediction only; it does not establish cybersecurity competence.
 
 ## Safety and responsible use
 
