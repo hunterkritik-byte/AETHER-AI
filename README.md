@@ -30,9 +30,18 @@ AETHER is an experimental decoder-only Transformer project. The repository conta
 
 ## Repository layout
 
-\`\`\`text
+```text
 .
-├── .github/workflows/ci.yml
+├── .github/workflows/
+│   ├── ci.yml
+│   ├── smoke-test.yml
+│   └── remote-gpu-training.yml
+├── data/smoke/
+│   ├── manifest.json
+│   └── smoke_corpus.txt
+├── docs/
+│   ├── DATASETS_AND_EVALUATION.md
+│   └── REMOTE_TRAINING.md
 ├── src/aether/
 │   ├── config.py
 │   ├── data.py
@@ -42,32 +51,36 @@ AETHER is an experimental decoder-only Transformer project. The repository conta
 ├── tests/
 ├── pyproject.toml
 └── README.md
-\`\`\`
+```
 
 ## Development
 
 Python 3.10+ is required. Install the project and development tools:
 
-\`\`\`bash
+```bash
 python -m pip install -e ".[dev]"
 ruff check .
 pytest -q
-\`\`\`
+```
 
 PyTorch installation may need a platform-specific build for your CPU or accelerator. See the official PyTorch installation selector for the appropriate command.
+
+## Run the final test version (no local computer needed)
+
+A tiny, original synthetic corpus and provenance manifest are included for an end-to-end smoke test. On GitHub, open **Actions → AETHER End-to-End Smoke Test → Run workflow**. It installs AETHER on a temporary CPU runner, verifies the dataset hash and manifest, trains a tiny model for 20 steps, evaluates it, and uploads the checkpoint plus JSON report as a downloadable workflow artifact. This is a pipeline test, not meaningful model training or a cybersecurity benchmark. Results appear under the completed run's **Artifacts** section. See [the smoke-test workflow](.github/workflows/smoke-test.yml).
 
 ## Run a small experiment
 
 Prepare a UTF-8 plain-text corpus that you have permission to use. Keep private, confidential, or personal data out of training datasets.
 
-\`\`\`bash
+```bash
 aether-train \\
   --dataset ./data/research_corpus.txt \\
   --steps 1000 \\
   --context-length 128 \\
   --batch-size 16 \\
   --output ./artifacts/aether-checkpoint.pt
-\`\`\`
+```
 
 The trainer automatically selects CUDA when available, otherwise CPU. The checkpoint contains model weights, configuration, and run metadata. Generate a held-out report with `aether-evaluate --checkpoint ./artifacts/aether-checkpoint.pt --dataset ./data/research_corpus.txt`. Verify a provenance manifest before using a dataset with `aether-verify-dataset --manifest ./data/manifests/corpus.json`. The manual remote GPU workflow requires a trusted self-hosted GPU runner; see [remote training documentation](docs/REMOTE_TRAINING.md).
 
