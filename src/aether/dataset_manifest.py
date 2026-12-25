@@ -54,6 +54,10 @@ def verify_manifest(manifest_path: str | Path) -> dict[str, Any]:
     except ValueError as exc:
         raise ValueError("sha256 must be hexadecimal") from exc
 
+    if not isinstance(manifest["path"], str) or not manifest["path"].strip():
+        raise ValueError("manifest path must be a non-empty relative path")
+    if Path(manifest["path"]).is_absolute():
+        raise ValueError("manifest path must be relative")
     dataset_file = (manifest_file.parent / manifest["path"]).resolve()
     if not dataset_file.is_relative_to(manifest_file.parent):
         raise ValueError("dataset path must remain inside the manifest directory")
