@@ -20,7 +20,7 @@ permissions:
 
 concurrency:
   group: aether-defensive-training
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   train:
@@ -59,7 +59,7 @@ jobs:
 
       - name: Train AETHER from random initialization
         env:
-          TRAIN_STEPS: ${{ inputs.steps }}
+          TRAIN_STEPS: ${{ inputs.steps || '1000' }}
         run: |
           mkdir -p artifacts
           aether-train \
@@ -90,7 +90,7 @@ jobs:
 
       - name: Write experiment metadata
         env:
-          TRAIN_STEPS: ${{ inputs.steps }}
+          TRAIN_STEPS: ${{ inputs.steps || '1000' }}
           SOURCE_COMMIT: ${{ github.sha }}
         run: |
           python - <<'PY'
