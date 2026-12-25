@@ -19,7 +19,7 @@ main{max-width:1000px;margin:auto;padding:28px 18px 64px}.top{display:flex;align
 <main>
 <header class="top">
  <div class="brand"><div class="mark">A/</div><div><div class="eyebrow">Independent model research</div><h1>AETHER AI</h1></div></div>
- <span class="pill">EXPERIMENTAL · BACKEND REQUIRED</span>
+ <span class="pill">EXPERIMENTAL · API CONNECTED</span>
 </header>
 <section class="intro">
  <h2>Security research,<br>built from the ground up.</h2>
@@ -28,9 +28,7 @@ main{max-width:1000px;margin:auto;padding:28px 18px 64px}.top{display:flex;align
 <div class="grid">
 <section class="card">
  <h3>◈ Model playground</h3>
- <label class="field" for="endpoint">AETHER inference API URL</label>
- <input id="endpoint" type="url" placeholder="https://your-api.example.com/generate" autocomplete="url">
- <p class="hint">Expected endpoint: POST JSON { "prompt": "...", "max_new_tokens": 120 } and response JSON { "text": "..." }.</p>
+ <p class="hint">Connected endpoint: <code>https://aether-ai-api-zcaq.onrender.com</code></p>
  <label class="field" for="prompt">Prompt</label>
  <textarea id="prompt" maxlength="4000" placeholder="Ask for a defensive security concept explanation, secure coding guidance, or a summary of a vulnerability advisory..."></textarea>
  <div class="row" style="justify-content:space-between;margin-top:12px">
@@ -43,8 +41,8 @@ main{max-width:1000px;margin:auto;padding:28px 18px 64px}.top{display:flex;align
 </section>
 <aside class="card side">
  <h3>System status</h3>
- <div><span class="tag">Web UI loaded</span><span class="tag">No model weights bundled</span><span class="tag">API not connected</span></div>
- <p>This page does not pretend to be a trained AI. AETHER's current checkpoint is a PyTorch file and needs a compatible inference service to generate responses.</p>
+ <div><span class="tag">Web UI loaded</span><span class="tag">No model weights bundled</span><span class="tag">API configured</span></div>
+ <p>The API is deployed. It will generate responses once a trained AETHER checkpoint is installed on the service. Until then, the API reports that model weights are missing.</p>
  <h3 style="margin-top:22px">Project links</h3>
  <p><a href="https://github.com/hunterkritik-byte/AETHER-AI" target="_blank" rel="noreferrer">Source repository ↗</a></p>
  <p><a href="https://github.com/hunterkritik-byte/AETHER-AI/actions" target="_blank" rel="noreferrer">Training and test runs ↗</a></p>
@@ -55,14 +53,14 @@ main{max-width:1000px;margin:auto;padding:28px 18px 64px}.top{display:flex;align
 <footer>AETHER AI · Experimental research software · Not a production security scanner or autonomous agent</footer>
 </main>
 <script>
-const endpoint=document.querySelector("#endpoint"),promptBox=document.querySelector("#prompt"),send=document.querySelector("#send"),statusBox=document.querySelector("#status"),responseBox=document.querySelector("#response"),count=document.querySelector("#count");
-function update(){count.textContent=promptBox.value.length+" / 4000";send.disabled=!endpoint.value.trim()||!promptBox.value.trim()||send.dataset.busy==="1";send.textContent=send.dataset.busy==="1"?"Generating…":endpoint.value.trim()?"Generate":"Connect backend first"}
-endpoint.addEventListener("input",update);promptBox.addEventListener("input",update);
+const API_BASE="https://aether-ai-api-zcaq.onrender.com";const promptBox=document.querySelector("#prompt"),send=document.querySelector("#send"),statusBox=document.querySelector("#status"),responseBox=document.querySelector("#response"),count=document.querySelector("#count");
+function update(){count.textContent=promptBox.value.length+" / 4000";send.disabled=!promptBox.value.trim()||send.dataset.busy==="1";send.textContent=send.dataset.busy==="1"?"Generating…":"Generate"}
+promptBox.addEventListener("input",update);
 document.querySelector("#clear").addEventListener("click",()=>{promptBox.value="";responseBox.textContent="Waiting for an inference API connection…";statusBox.textContent="Prompt cleared.";statusBox.className="status";update()});
-send.addEventListener("click",async()=>{let url;try{url=new URL(endpoint.value);if(!["https:","http:"].includes(url.protocol))throw Error()}catch{statusBox.textContent="Enter a valid HTTP or HTTPS API URL.";statusBox.className="status bad";return}
+send.addEventListener("click",async()=>{const url=API_BASE+"/generate";
 send.dataset.busy="1";update();statusBox.textContent="Sending request to the configured AETHER backend…";statusBox.className="status";
-try{const res=await fetch(url.toString(),{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:promptBox.value,max_new_tokens:120})});if(!res.ok)throw Error("Backend returned HTTP "+res.status);const data=await res.json();if(typeof data.text!=="string")throw Error("Expected JSON response with a string 'text' field.");responseBox.textContent=data.text;statusBox.textContent="Response received from the configured backend.";statusBox.className="status ok"}catch(e){statusBox.textContent="Could not reach the backend: "+e.message+" Check that the API is online and allows browser CORS requests.";statusBox.className="status bad"}finally{send.dataset.busy="0";update()}});
-update();
+try{const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:promptBox.value,max_new_tokens:120,temperature:0.8})});if(!res.ok){const error=await res.json().catch(()=>({}));throw Error(error.detail||("Backend returned HTTP "+res.status))}const data=await res.json();if(typeof data.text!=="string")throw Error("Expected JSON response with a string 'text' field.");responseBox.textContent=data.text;statusBox.textContent="Response received from the configured backend.";statusBox.className="status ok"}catch(e){statusBox.textContent="Could not reach the backend: "+e.message+" Check that the API is online. If the model checkpoint is not installed yet, the API will return a clear message.";statusBox.className="status bad"}finally{send.dataset.busy="0";update()}});
+fetch(API_BASE+"/healthz").then(r=>r.json()).then(d=>{statusBox.textContent=d.model_loaded?"AETHER model is loaded and ready.":"API online. Model checkpoint is not installed yet; inference will activate after training.";statusBox.className="status "+(d.model_loaded?"ok":"")}).catch(()=>{statusBox.textContent="API is starting or temporarily unavailable. Try again shortly.";statusBox.className="status bad"});update();
 </script>
 </body>
 </html>
