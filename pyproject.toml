@@ -21,6 +21,7 @@ dev = [
 
 [project.scripts]
 aether-train = "aether.train:main"
+aether-infer = "aether.infer:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
