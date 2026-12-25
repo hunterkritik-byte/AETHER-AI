@@ -1,6 +1,12 @@
 name: AETHER Defensive Model Training
 
 on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/defensive-model-training.yml'
+      - 'src/aether/**'
+      - 'data/seed/**'
   workflow_dispatch:
     inputs:
       steps:
@@ -32,7 +38,7 @@ jobs:
 
       - name: Validate training budget
         env:
-          TRAIN_STEPS: ${{ inputs.steps }}
+          TRAIN_STEPS: ${{ inputs.steps || '1000' }}
         run: |
           case "$TRAIN_STEPS" in
             ''|*[!0-9]*) echo "steps must be an integer"; exit 1 ;;
