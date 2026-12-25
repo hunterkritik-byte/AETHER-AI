@@ -108,6 +108,10 @@ The trainer automatically selects CUDA when available, otherwise CPU. The checkp
 
 Dataset selection is a separate research responsibility. Record each dataset's source, license, permitted use, collection date, and preprocessing steps before using it. Do not commit private datasets, credentials, generated checkpoints, or large model artifacts to Git.
 
+## Model architecture
+
+See [model architecture and training](docs/MODEL_ARCHITECTURE.md) for the current Transformer design, training controls, dataset policy, known limitations, and next milestones.
+
 ## Research and evaluation
 
 - [x] Add next-token evaluation reports (cross-entropy, perplexity, hashes, seed)
