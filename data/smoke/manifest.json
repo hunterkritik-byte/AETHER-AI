@@ -1,0 +1,11 @@
+{
+  "name": "aether-synthetic-defensive-smoke-corpus",
+  "version": "1.0.0",
+  "source": "Original synthetic text authored for this repository's end-to-end smoke test",
+  "license": "Apache-2.0",
+  "permitted_use": "Local pipeline smoke testing only; not a cybersecurity benchmark",
+  "collection_date": "2026-12-25",
+  "path": "smoke_corpus.txt",
+  "sha256": "3f1ce540b731140e9952db634928f114b43fd66edeb6efc32a7156b49ed48397",
+  "approved_for_training": true
+}
