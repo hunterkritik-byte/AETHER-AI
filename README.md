@@ -77,6 +77,18 @@ PyTorch installation may need a platform-specific build for your CPU or accelera
 
 A tiny, original synthetic corpus and provenance manifest are included for an end-to-end smoke test. On GitHub, open **Actions → AETHER End-to-End Smoke Test → Run workflow**. It installs AETHER on a temporary CPU runner, verifies the dataset hash and manifest, trains a tiny model for 20 steps, evaluates it, and uploads the checkpoint plus JSON report as a downloadable workflow artifact. This is a pipeline test, not meaningful model training or a cybersecurity benchmark. Results appear under the completed run's **Artifacts** section. See [the smoke-test workflow](.github/workflows/smoke-test.yml).
 
+## Train the defensive starter model
+
+An original synthetic instruction corpus is available at `data/seed/defensive_instructions.txt`, with a SHA-256 and license/provenance manifest. It contains defensive software-engineering guidance only. Verify it before training:
+
+```bash
+aether-verify-dataset --manifest data/seed/manifest.json
+```
+
+For a reproducible CPU starter run without using your laptop, open **Actions → AETHER Defensive Model Training → Run workflow**. The workflow trains the model from random initialization and uploads a checkpoint, held-out text-prediction report, and experiment metadata. It is a small baseline experiment, not a capable cybersecurity assistant. Do not use its output for real security decisions.
+
+The trainer now supports gradient accumulation, AdamW weight decay, linear learning-rate warmup, cosine decay, and effective-batch-size metadata. These improve experiment control but cannot compensate for limited data or compute.
+
 ## Run a small experiment
 
 Prepare a UTF-8 plain-text corpus that you have permission to use. Keep private, confidential, or personal data out of training datasets.
