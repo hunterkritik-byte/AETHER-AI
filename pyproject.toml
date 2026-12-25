@@ -22,6 +22,8 @@ dev = [
 [project.scripts]
 aether-train = "aether.train:main"
 aether-infer = "aether.infer:main"
+aether-evaluate = "aether.evaluate:main"
+aether-verify-dataset = "aether.dataset_manifest:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
