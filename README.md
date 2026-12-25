@@ -47,7 +47,11 @@ AETHER is an experimental decoder-only Transformer project. The repository conta
 │   ├── data.py
 │   ├── model.py
 │   ├── tokenizer.py
-│   └── train.py
+│   ├── train.py
+│   ├── evaluate.py
+│   ├── dataset_manifest.py
+│   ├── checkpoint.py
+│   └── infer.py
 ├── tests/
 ├── pyproject.toml
 └── README.md
