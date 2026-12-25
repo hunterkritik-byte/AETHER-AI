@@ -4,7 +4,6 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
-from typing import Any
 
 
 REQUIRED_FIELDS = {
@@ -28,7 +27,7 @@ def sha256_file(path: str | Path) -> str:
     return digest.hexdigest()
 
 
-def verify_manifest(manifest_path: str | Path) -> dict[str, Any]:
+def verify_manifest(manifest_path: str | Path) -> dict[str, object]:
     """Verify provenance fields, explicit approval, and file integrity."""
     manifest_file = Path(manifest_path).resolve()
     manifest = json.loads(manifest_file.read_text(encoding="utf-8"))
