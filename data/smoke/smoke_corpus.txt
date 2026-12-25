@@ -1,0 +1,21 @@
+AETHER AI synthetic defensive security training sample.
+A secure application validates input at trust boundaries and rejects malformed data.
+A secure application stores passwords using a modern password hashing function with unique salts.
+A secure application uses parameterized database queries instead of building SQL from user input.
+A secure application checks authorization on every protected operation and follows least privilege.
+A secure application records security events without storing passwords, tokens, or private personal data.
+A secure application keeps dependencies updated and reviews vulnerability advisories before deployment.
+A secure application verifies file paths remain inside the intended storage directory.
+A secure application uses safe defaults and requires explicit approval before sensitive actions.
+A secure application protects secrets with managed secret storage and never commits credentials.
+A defensive analyst maps a vulnerability to a weakness category and documents a practical remediation.
+A defensive analyst verifies advisory identifiers and affected versions against trusted vendor sources.
+A defensive analyst distinguishes a confirmed finding from an unverified hypothesis.
+A defensive analyst reports false positives and explains the evidence supporting each conclusion.
+A defensive system monitors logs for unusual authentication failures and alerts an authorized operator.
+A defensive system limits access to approved assets and records an auditable authorization decision.
+A defensive code review checks output encoding to reduce cross-site scripting risk.
+A defensive code review checks access controls to prevent insecure direct object references.
+A defensive code review checks cryptographic configuration and avoids deprecated algorithms.
+A defensive code review checks error handling so internal secrets are not exposed to users.
+This corpus is synthetic and written for pipeline smoke testing only.
