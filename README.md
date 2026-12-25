@@ -80,7 +80,7 @@ Dataset selection is a separate research responsibility. Record each dataset's s
 - [x] Add train/validation data handling
 - [x] Add reproducible training CLI and checkpoint saving
 - [x] Add unit tests and GitHub Actions CI
-- [ ] Add checkpoint loading and inference CLI
+- [x] Add checkpoint loading and inference CLI
 - [ ] Add evaluation harness and experiment reports
 - [ ] Add dataset manifests and provenance checks
 - [ ] Add remote GPU training workflow and artifact storage
