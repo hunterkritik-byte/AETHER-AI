@@ -23,7 +23,7 @@ main{max-width:1000px;margin:auto;padding:28px 18px 64px}.top{display:flex;align
 </header>
 <section class="intro">
  <h2>Security research,<br>built from the ground up.</h2>
- <p>A web playground for the AETHER language-model project. Connect a running AETHER inference API to send prompts and inspect generated output.</p>
+ <p>A web playground for the AETHER language-model project. The API is connected; model responses will be available after the first trained checkpoint is installed.</p>
 </section>
 <div class="grid">
 <section class="card">
@@ -59,7 +59,7 @@ promptBox.addEventListener("input",update);
 document.querySelector("#clear").addEventListener("click",()=>{promptBox.value="";responseBox.textContent="Waiting for an inference API connection…";statusBox.textContent="Prompt cleared.";statusBox.className="status";update()});
 send.addEventListener("click",async()=>{const url=API_BASE+"/generate";
 send.dataset.busy="1";update();statusBox.textContent="Sending request to the configured AETHER backend…";statusBox.className="status";
-try{const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:promptBox.value,max_new_tokens:120,temperature:0.8})});if(!res.ok){const error=await res.json().catch(()=>({}));throw Error(error.detail||("Backend returned HTTP "+res.status))}const data=await res.json();if(typeof data.text!=="string")throw Error("Expected JSON response with a string 'text' field.");responseBox.textContent=data.text;statusBox.textContent="Response received from the configured backend.";statusBox.className="status ok"}catch(e){statusBox.textContent="Could not reach the backend: "+e.message+" Check that the API is online. If the model checkpoint is not installed yet, the API will return a clear message.";statusBox.className="status bad"}finally{send.dataset.busy="0";update()}});
+try{const res=await fetch(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:promptBox.value,max_new_tokens:120,temperature:0.8})});if(!res.ok){const error=await res.json().catch(()=>({}));throw Error(error.detail||("Backend returned HTTP "+res.status))}const data=await res.json();if(typeof data.text!=="string")throw Error("Expected JSON response with a string 'text' field.");responseBox.textContent=data.text;statusBox.textContent="Response received from the configured backend.";statusBox.className="status ok"}catch(e){const message=String(e.message||e);if(message.includes("no trained checkpoint")||message.includes("checkpoint is not installed")||message.includes("checkpoint_missing")){statusBox.textContent="AETHER API is reachable, but the model has not been trained and installed yet. The website and API are working; text generation will be enabled after a checkpoint is added.";statusBox.className="status"}else{statusBox.textContent="Could not contact AETHER API: "+message+" Check the service status and try again.";statusBox.className="status bad"}}finally{send.dataset.busy="0";update()}});
 fetch(API_BASE+"/healthz").then(r=>r.json()).then(d=>{statusBox.textContent=d.model_loaded?"AETHER model is loaded and ready.":"API online. Model checkpoint is not installed yet; inference will activate after training.";statusBox.className="status "+(d.model_loaded?"ok":"")}).catch(()=>{statusBox.textContent="API is starting or temporarily unavailable. Try again shortly.";statusBox.className="status bad"});update();
 </script>
 </body>
