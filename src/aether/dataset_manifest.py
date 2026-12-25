@@ -1,5 +1,7 @@
 """Validate dataset manifests before training or evaluation."""
 
+# ruff: noqa: I001
+
 import argparse
 import hashlib
 import json
