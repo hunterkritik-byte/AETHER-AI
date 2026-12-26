@@ -1,35 +1,35 @@
 {
   "schema_version": 1,
-  "created_at": "2026-12-26T12:37:09.257793+00:00",
+  "created_at": "2026-12-26T14:20:29.751097+00:00",
   "checkpoint": {
     "path": "artifacts/aether-defensive-starter.pt",
-    "sha256": "129fea95dfdd84fc0a486f4a49a178f0a96cf86c7737713313efde63cf4fe69f"
+    "sha256": "b88b751750fa434321dacce8d17bbe4999f4327301a4c3621e570fbcc98bfbe9"
   },
   "dataset": {
     "path": "data/seed/defensive_instructions.txt",
-    "sha256": "4fd6e6fd6481e9318c3c591f963ace9c23b097679adff3959b2ae6f5d473d159",
-    "validation_tokens_sampled": 10240
+    "sha256": "45b56deb382727022e2831293c1330f0d8ae4b4e2b4399596935ff3d9e3f66bd",
+    "validation_tokens_sampled": 20480
   },
   "model_config": {
     "vocab_size": 258,
-    "context_length": 128,
-    "embedding_dim": 64,
+    "context_length": 256,
+    "embedding_dim": 128,
     "num_heads": 4,
-    "num_layers": 2,
+    "num_layers": 4,
     "dropout": 0.1
   },
   "training_metadata": {
-    "steps": 1000,
+    "steps": 5000,
     "seed": 42,
     "dataset": "data/seed/defensive_instructions.txt",
-    "learning_rate": 0.0003,
+    "learning_rate": 0.0002,
     "weight_decay": 0.1,
-    "warmup_steps": 50,
+    "warmup_steps": 200,
     "min_lr_ratio": 0.1,
-    "grad_accum_steps": 1,
+    "grad_accum_steps": 2,
     "batch_size": 8,
-    "effective_batch_size": 8,
-    "final_learning_rate": 2.9999999999999997e-05,
+    "effective_batch_size": 16,
+    "final_learning_rate": 2e-05,
     "device": "cpu"
   },
   "evaluation": {
@@ -37,8 +37,8 @@
     "batches": 10,
     "seed": 42,
     "batch_size": 8,
-    "mean_cross_entropy": 2.612801027297974,
-    "perplexity": 13.637195561740807,
+    "mean_cross_entropy": 2.16109356880188,
+    "perplexity": 8.680625330849299,
     "device": "cpu"
   },
   "limitations": [
