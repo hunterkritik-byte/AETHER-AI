@@ -1,0 +1,57 @@
+name: AETHER Hosted Demo Smoke Test
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/api-smoke-test.yml'
+      - 'api/**'
+      - 'models/**'
+      - 'web/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  hosted-demo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check deployed website
+        run: |
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 \
+            https://aether-ai-web-git-main-solo-612d.vercel.app/ \
+            -o /tmp/aether-web.html
+          grep -q "AETHER AI" /tmp/aether-web.html
+          grep -q "Model playground" /tmp/aether-web.html
+
+      - name: Wait for the API and checkpoint
+        run: |
+          for attempt in $(seq 1 36); do
+            echo "Health check attempt $attempt/36"
+            body="$(curl --silent --show-error --max-time 15 \
+              https://aether-ai-api-zcaq.onrender.com/healthz || true)"
+            echo "$body"
+            if printf '%s' "$body" | jq -e '.model_loaded == true' >/dev/null 2>&1; then
+              printf '%s' "$body" > /tmp/aether-health.json
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "AETHER checkpoint did not become ready in six minutes."
+          exit 1
+
+      - name: Test real text generation
+        run: |
+          response="$(curl --fail --silent --show-error --max-time 90 \
+            -X POST https://aether-ai-api-zcaq.onrender.com/generate \
+            -H 'Content-Type: application/json' \
+            -d '{"prompt":"Explain why secure input validation matters.","max_new_tokens":8,"temperature":0.8}')"
+          echo "$response"
+          printf '%s' "$response" | jq -e '
+            .model == "AETHER" and
+            .model_version == "aether-defensive-starter" and
+            .generated_tokens == 8 and
+            (.text | type == "string")
+          '
