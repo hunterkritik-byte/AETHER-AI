@@ -11,7 +11,7 @@
 *{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 15% 0%,#142641 0,transparent 38%),var(--bg);color:var(--text);font:15px/1.55 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
 main{max-width:1000px;margin:auto;padding:28px 18px 64px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding-bottom:20px}.brand{display:flex;align-items:center;gap:13px}.mark{width:42px;height:42px;border:1px solid #397b84;border-radius:13px;display:grid;place-items:center;color:var(--cyan);font-weight:800;letter-spacing:-2px;background:#10252d}.eyebrow{font-size:11px;letter-spacing:.2em;color:var(--cyan);text-transform:uppercase}.brand h1{font-size:22px;margin:0;letter-spacing:.08em}.pill{font-size:12px;color:var(--warn);border:1px solid #66502c;padding:5px 10px;border-radius:99px;white-space:nowrap}
 .intro{padding:34px 0 24px}.intro h2{font-size:clamp(26px,5vw,40px);line-height:1.1;margin:0 0 12px;letter-spacing:-.04em}.intro p{color:var(--muted);max-width:680px;margin:0}
-.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr);gap:16px}.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.card h3{font-size:15px;margin:0 0 15px}.field{display:block;color:#b8c6d9;font-size:12px;margin:15px 0 7px}input,textarea{width:100%;background:#080f1b;border:1px solid #2b3b53;border-radius:10px;color:var(--text);padding:12px 13px;font:inherit;outline:none}input:focus,textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #63e6dc18}textarea{min-height:145px;resize:vertical}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{border:0;border-radius:10px;background:var(--cyan);color:#071218;font-weight:750;padding:11px 16px;font:inherit;cursor:pointer}.btn:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#18263a;color:#dce8f8;border:1px solid #30445f}.hint,.muted{color:var(--muted);font-size:12px}.status{margin-top:12px;border:1px solid var(--line);background:#0a1220;border-radius:10px;padding:10px 12px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.status.ok{border-color:#28645d;color:#9de8d8}.status.bad{border-color:#754343;color:#ffaaaa}.response{white-space:pre-wrap;overflow-wrap:anywhere;min-height:180px;background:#080f1b;border:1px solid #26364d;border-radius:10px;padding:14px;color:#dce8f8}.tag{display:inline-block;color:#9fb3ce;background:#1a2a40;padding:4px 8px;border-radius:7px;font-size:11px;margin:3px 4px 3px 0}.notice{margin-top:16px;padding:13px 15px;border-left:3px solid var(--warn);background:#211b11;color:#d8c9a8;border-radius:0 9px 9px 0;font-size:12px}.side p{font-size:13px;color:var(--muted)}.side a{color:var(--blue)}footer{margin-top:24px;color:#71829b;font-size:12px;text-align:center}
+.grid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(250px,.8fr);gap:16px}.card{background:linear-gradient(180deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:20px;min-width:0}.card h3{font-size:15px;margin:0 0 15px}.field{display:block;color:#b8c6d9;font-size:12px;margin:15px 0 7px}textarea{width:100%;background:#080f1b;border:1px solid #2b3b53;border-radius:10px;color:var(--text);padding:12px 13px;font:inherit;outline:none}textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #63e6dc18}textarea{min-height:145px;resize:vertical}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.btn{border:0;border-radius:10px;background:var(--cyan);color:#071218;font-weight:750;padding:11px 16px;font:inherit;cursor:pointer}.btn:disabled{opacity:.4;cursor:not-allowed}.secondary{background:#18263a;color:#dce8f8;border:1px solid #30445f}.hint,.muted{color:var(--muted);font-size:12px}.status{margin-top:12px;border:1px solid var(--line);background:#0a1220;border-radius:10px;padding:10px 12px;color:var(--muted);font-size:12px;overflow-wrap:anywhere}.status.ok{border-color:#28645d;color:#9de8d8}.status.bad{border-color:#754343;color:#ffaaaa}.response{white-space:pre-wrap;overflow-wrap:anywhere;min-height:180px;background:#080f1b;border:1px solid #26364d;border-radius:10px;padding:14px;color:#dce8f8}.tag{display:inline-block;color:#9fb3ce;background:#1a2a40;padding:4px 8px;border-radius:7px;font-size:11px;margin:3px 4px 3px 0}.notice{margin-top:16px;padding:13px 15px;border-left:3px solid var(--warn);background:#211b11;color:#d8c9a8;border-radius:0 9px 9px 0;font-size:12px}.side p{font-size:13px;color:var(--muted)}.side a{color:var(--blue)}footer{margin-top:24px;color:#71829b;font-size:12px;text-align:center}
 @media(max-width:720px){main{padding:18px 13px 44px}.grid{grid-template-columns:1fr}.card{padding:16px}.pill{font-size:10px}.top{align-items:flex-start}}
 </style>
 </head>
@@ -19,42 +19,42 @@ main{max-width:1000px;margin:auto;padding:28px 18px 64px}.top{display:flex;align
 <main>
 <header class="top">
  <div class="brand"><div class="mark">A/</div><div><div class="eyebrow">Independent model research</div><h1>AETHER AI</h1></div></div>
- <span class="pill">EXPERIMENTAL · API CONNECTED</span>
+ <span class="pill" id="topBadge">CHECKING API…</span>
 </header>
 <section class="intro">
  <h2>Security research,<br>built from the ground up.</h2>
- <p>A web playground for the AETHER language-model project. The API is connected; model responses will be available after the first trained checkpoint is installed.</p>
+ <p>A live playground for AETHER's original decoder-only Transformer. This first checkpoint was trained from random initialization on a small synthetic corpus; it is a research demo, not a capable cybersecurity assistant.</p>
 </section>
 <div class="grid">
 <section class="card">
  <h3>◈ Model playground</h3>
- <p class="hint">Connected endpoint: <code>https://aether-ai-api-zcaq.onrender.com</code></p>
+ <p class="hint">Inference API: <a href="https://aether-ai-api-zcaq.onrender.com/docs" target="_blank" rel="noreferrer">Open API documentation ↗</a></p>
  <label class="field" for="prompt">Prompt</label>
- <textarea id="prompt" maxlength="4000" placeholder="Ask for a defensive security concept explanation, secure coding guidance, or a summary of a vulnerability advisory..."></textarea>
+ <textarea id="prompt" maxlength="4000" placeholder="Try: Explain why input validation matters in secure software development."></textarea>
  <div class="row" style="justify-content:space-between;margin-top:12px">
   <span class="hint" id="count">0 / 4000</span>
-  <div class="row"><button class="btn secondary" id="clear">Clear</button><button class="btn" id="send" disabled>Connect backend first</button></div>
+  <div class="row"><button class="btn secondary" id="clear">Clear</button><button class="btn" id="send" disabled>Checking model…</button></div>
  </div>
- <div id="status" class="status">No inference backend connected. The web interface is ready, but the model is not running in this page.</div>
+ <div id="status" class="status" role="status" aria-live="polite">Checking the API and model checkpoint…</div>
  <h3 style="margin-top:22px">Generated output</h3>
- <div id="response" class="response">Waiting for an inference API connection…</div>
+ <div id="response" class="response" aria-live="polite">Your model response will appear here.</div>
 </section>
 <aside class="card side">
  <h3>System status</h3>
- <div><span class="tag">Web UI loaded</span><span class="tag">No model weights bundled</span><span class="tag">API configured</span></div>
- <p>The API is deployed. It will generate responses once a trained AETHER checkpoint is installed on the service. Until then, the API reports that model weights are missing.</p>
+ <div id="systemTags"><span class="tag">Web UI loaded</span><span class="tag">Checking API</span></div>
+ <p id="modelDetails">Connecting to the hosted AETHER API and checking whether the checkpoint is loaded.</p>
  <h3 style="margin-top:22px">Project links</h3>
  <p><a href="https://github.com/hunterkritik-byte/AETHER-AI" target="_blank" rel="noreferrer">Source repository ↗</a></p>
  <p><a href="https://github.com/hunterkritik-byte/AETHER-AI/actions" target="_blank" rel="noreferrer">Training and test runs ↗</a></p>
- <p><a href="https://github.com/hunterkritik-byte/AETHER-AI/blob/main/docs/REMOTE_TRAINING.md" target="_blank" rel="noreferrer">Remote training setup ↗</a></p>
- <div class="notice">Safety scope: intended for defensive security education, secure coding, and authorized research. Do not submit secrets, private data, or real credentials.</div>
+ <p><a href="https://aether-ai-api-zcaq.onrender.com/healthz" target="_blank" rel="noreferrer">Live API health ↗</a></p>
+ <div class="notice">Important: the starter model may produce incoherent or incorrect text. Do not use its output for real security decisions. Never submit passwords, private data, or credentials.</div>
 </aside>
 </div>
 <footer>AETHER AI · Experimental research software · Not a production security scanner or autonomous agent</footer>
 </main>
 <script>
 const API_BASE="https://aether-ai-api-zcaq.onrender.com";
-const promptBox=document.querySelector("#prompt"),send=document.querySelector("#send"),statusBox=document.querySelector("#status"),responseBox=document.querySelector("#response"),count=document.querySelector("#count");
+const promptBox=document.querySelector("#prompt"),send=document.querySelector("#send"),statusBox=document.querySelector("#status"),responseBox=document.querySelector("#response"),count=document.querySelector("#count"),topBadge=document.querySelector("#topBadge"),modelDetails=document.querySelector("#modelDetails"),systemTags=document.querySelector("#systemTags");
 let modelReady=false;
 function update(){count.textContent=promptBox.value.length+" / 4000";send.disabled=!modelReady||!promptBox.value.trim()||send.dataset.busy==="1";send.textContent=send.dataset.busy==="1"?"Generating…":modelReady?"Generate":"Model not ready"}
 async function checkHealth(){
@@ -63,27 +63,45 @@ async function checkHealth(){
   if(!res.ok)throw Error("Health check returned HTTP "+res.status);
   const data=await res.json();
   modelReady=data.model_loaded===true;
-  if(modelReady){statusBox.textContent="AETHER model is loaded and ready. You can generate a response.";statusBox.className="status ok"}
-  else{statusBox.textContent="API is online, but no trained AETHER checkpoint is installed yet. Generation is paused until model training and checkpoint installation are complete.";statusBox.className="status"}
- }catch(e){modelReady=false;statusBox.textContent="AETHER API is temporarily unavailable: "+String(e.message||e);statusBox.className="status bad"}
+  if(modelReady){
+   topBadge.textContent="MODEL LOADED";topBadge.style.color="var(--cyan)";
+   statusBox.textContent="API online. AETHER checkpoint loaded; generation is enabled.";statusBox.className="status ok";
+   const ev=data.evaluation&&data.evaluation.evaluation;
+   modelDetails.textContent="Checkpoint: "+data.model_version+". Training steps: "+(data.training_metadata?.steps??"unknown")+". Evaluation is next-token prediction only, not a cybersecurity benchmark.";
+   systemTags.innerHTML='<span class="tag">Web UI online</span><span class="tag">API online</span><span class="tag">Checkpoint loaded</span><span class="tag">Experimental model</span>';
+  }else{
+   topBadge.textContent="API ONLINE · MODEL WAITING";topBadge.style.color="var(--warn)";
+   statusBox.textContent="The API is online, but the model checkpoint is not loaded ("+data.model_status+"). Generation will unlock after the checkpoint deployment completes.";
+   statusBox.className="status";
+   modelDetails.textContent=data.load_error||"Waiting for the trained checkpoint to be published and deployed.";
+   systemTags.innerHTML='<span class="tag">Web UI online</span><span class="tag">API online</span><span class="tag">Checkpoint pending</span>';
+  }
+ }catch(e){
+  modelReady=false;topBadge.textContent="API UNAVAILABLE";topBadge.style.color="#ffaaaa";
+  statusBox.textContent="AETHER API is temporarily unavailable: "+String(e.message||e);statusBox.className="status bad";
+  modelDetails.textContent="The website is running, but the API health check failed.";
+  systemTags.innerHTML='<span class="tag">Web UI online</span><span class="tag">API offline</span>';
+ }
  update();
 }
 promptBox.addEventListener("input",update);
-document.querySelector("#clear").addEventListener("click",()=>{promptBox.value="";responseBox.textContent="Waiting for a model to become ready…";statusBox.textContent=modelReady?"Prompt cleared.":"Prompt cleared. Model checkpoint is not installed yet.";statusBox.className="status";update()});
+document.querySelector("#clear").addEventListener("click",()=>{promptBox.value="";responseBox.textContent="Your model response will appear here.";statusBox.textContent=modelReady?"Prompt cleared.":"Prompt cleared. Waiting for the model checkpoint.";statusBox.className="status";update()});
 send.addEventListener("click",async()=>{
  if(!modelReady)return;
  send.dataset.busy="1";update();statusBox.textContent="Sending request to AETHER…";statusBox.className="status";
  try{
-  const res=await fetch(API_BASE+"/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:promptBox.value,max_new_tokens:120,temperature:0.8})});
+  const res=await fetch(API_BASE+"/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:promptBox.value,max_new_tokens:64,temperature:0.8})});
   const data=await res.json().catch(()=>({}));
   if(!res.ok)throw Error(data.detail||("Backend returned HTTP "+res.status));
   if(typeof data.text!=="string")throw Error("Backend returned an invalid response.");
-  responseBox.textContent=data.text;statusBox.textContent="Response received from AETHER.";statusBox.className="status ok";
- }catch(e){const message=String(e.message||e);statusBox.textContent="Generation failed: "+message;statusBox.className="status bad";await checkHealth()}
+  responseBox.textContent=data.text||"(The model returned an empty continuation.)";
+  statusBox.textContent="Response received from AETHER · "+data.generated_tokens+" generated tokens. "+(data.warning||"");
+  statusBox.className="status ok";
+ }catch(e){statusBox.textContent="Generation failed: "+String(e.message||e);statusBox.className="status bad";await checkHealth()}
  finally{send.dataset.busy="0";update()}
 });
 checkHealth();
-setInterval(checkHealth,15000);
+setInterval(checkHealth,20000);
 update();
 </script>
 </body>
