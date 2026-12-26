@@ -21,7 +21,7 @@ jobs:
       - name: Check deployed website
         run: |
           curl --fail --silent --show-error --retry 5 --retry-delay 5 \
-            https://aether-ai-web-git-main-solo-612d.vercel.app/ \
+            https://aether-ai-k8jr3ff2f-solo-612d.vercel.app/ \
             -o /tmp/aether-web.html
           grep -q "AETHER AI" /tmp/aether-web.html
           grep -q "Model playground" /tmp/aether-web.html
