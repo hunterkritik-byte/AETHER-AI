@@ -131,15 +131,14 @@ jobs:
 
       - name: Publish demo checkpoint for the hosted API
         run: |
+          git fetch origin main
+          git checkout -B main origin/main
           mkdir -p models
           cp artifacts/aether-defensive-starter.pt models/aether-checkpoint.pt
           cp artifacts/evaluation.json models/aether-evaluation.json
           cp artifacts/experiment.json models/aether-experiment.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -B main "$GITHUB_SHA"
-          git fetch origin main
-          git pull --rebase origin main
           git add models/aether-checkpoint.pt models/aether-evaluation.json models/aether-experiment.json
           if git diff --cached --quiet; then
             echo "Published checkpoint is already current."
