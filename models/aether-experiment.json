@@ -1,0 +1,14 @@
+{
+  "project": "AETHER AI",
+  "training_from_scratch": true,
+  "pretrained_weights": false,
+  "dataset_manifest": "data/seed/manifest.json",
+  "source_commit": "5a344b9123143cd30789fb3910d9575092153275",
+  "training_steps": 1000,
+  "model_scale": "small CPU starter experiment",
+  "limitations": [
+    "Synthetic starter corpus only; not a production cybersecurity model.",
+    "Next-token perplexity is not a cybersecurity capability benchmark.",
+    "A larger licensed dataset and broader task-specific evaluation are required."
+  ]
+}

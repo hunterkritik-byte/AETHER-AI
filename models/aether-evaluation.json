@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "created_at": "2026-12-26T12:37:09.257793+00:00",
+  "checkpoint": {
+    "path": "artifacts/aether-defensive-starter.pt",
+    "sha256": "129fea95dfdd84fc0a486f4a49a178f0a96cf86c7737713313efde63cf4fe69f"
+  },
+  "dataset": {
+    "path": "data/seed/defensive_instructions.txt",
+    "sha256": "4fd6e6fd6481e9318c3c591f963ace9c23b097679adff3959b2ae6f5d473d159",
+    "validation_tokens_sampled": 10240
+  },
+  "model_config": {
+    "vocab_size": 258,
+    "context_length": 128,
+    "embedding_dim": 64,
+    "num_heads": 4,
+    "num_layers": 2,
+    "dropout": 0.1
+  },
+  "training_metadata": {
+    "steps": 1000,
+    "seed": 42,
+    "dataset": "data/seed/defensive_instructions.txt",
+    "learning_rate": 0.0003,
+    "weight_decay": 0.1,
+    "warmup_steps": 50,
+    "min_lr_ratio": 0.1,
+    "grad_accum_steps": 1,
+    "batch_size": 8,
+    "effective_batch_size": 8,
+    "final_learning_rate": 2.9999999999999997e-05,
+    "device": "cpu"
+  },
+  "evaluation": {
+    "task": "next_token_prediction",
+    "batches": 10,
+    "seed": 42,
+    "batch_size": 8,
+    "mean_cross_entropy": 2.612801027297974,
+    "perplexity": 13.637195561740807,
+    "device": "cpu"
+  },
+  "limitations": [
+    "Perplexity measures text prediction, not cybersecurity competence.",
+    "The validation split is derived from the supplied text file.",
+    "This report does not establish generalization to external datasets."
+  ]
+}
