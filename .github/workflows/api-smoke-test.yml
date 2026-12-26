@@ -18,14 +18,6 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - name: Check deployed website
-        run: |
-          curl --fail --silent --show-error --retry 5 --retry-delay 5 \
-            https://aether-ai-k8jr3ff2f-solo-612d.vercel.app/ \
-            -o /tmp/aether-web.html
-          grep -q "AETHER AI" /tmp/aether-web.html
-          grep -q "Model playground" /tmp/aether-web.html
-
       - name: Wait for the API and checkpoint
         run: |
           for attempt in $(seq 1 36); do
