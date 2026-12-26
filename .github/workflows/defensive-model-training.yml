@@ -16,7 +16,7 @@ on:
         type: string
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: aether-defensive-training
@@ -29,6 +29,8 @@ jobs:
     steps:
       - name: Check out AETHER
         uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -116,10 +118,29 @@ jobs:
           )
           PY
 
-      - name: Upload model and evaluation
+      - name: Upload model and evaluation artifact
         uses: actions/upload-artifact@v4
         with:
           name: aether-defensive-starter-${{ github.run_id }}
           path: artifacts/
           if-no-files-found: error
           retention-days: 14
+
+      - name: Publish demo checkpoint for the hosted API
+        run: |
+          mkdir -p models
+          cp artifacts/aether-defensive-starter.pt models/aether-checkpoint.pt
+          cp artifacts/evaluation.json models/aether-evaluation.json
+          cp artifacts/experiment.json models/aether-experiment.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B main "$GITHUB_SHA"
+          git fetch origin main
+          git pull --rebase origin main
+          git add models/aether-checkpoint.pt models/aether-evaluation.json models/aether-experiment.json
+          if git diff --cached --quiet; then
+            echo "Published checkpoint is already current."
+          else
+            git commit -m "chore: publish verified AETHER demo checkpoint"
+            git push origin HEAD:main
+          fi
