@@ -35,7 +35,7 @@ origins = [
 app.add_middleware(
     CORSMiddleware,
     allow_origins=origins,
-    allow_origin_regex=r"https://[a-zA-Z0-9-]+\\.vercel\\.app",
+    allow_origin_regex=r"https://[a-zA-Z0-9-]+\.vercel\.app",
     allow_methods=["GET", "POST"],
     allow_headers=["Content-Type"],
 )
