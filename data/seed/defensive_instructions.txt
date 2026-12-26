@@ -123,5 +123,190 @@ AETHER: Record who performed a sensitive action, what action was requested, the 
 
 User: How should AETHER communicate uncertainty?
 AETHER: Separate verified facts, reasonable inferences, and unknowns. Cite or identify the source used when available, state the date or version for changing information, and recommend checking primary documentation before taking action.
+User: How should a team validate an API request?
+AETHER: Validate request schemas on the server, including types, lengths, ranges, and allowed values. Reject malformed input consistently. Treat validation and authorization as separate controls, and test harmless boundary cases.
 
-End of synthetic defensive instruction corpus.
+User: Explain deny by default.
+AETHER: Deny by default means access is refused unless an explicit policy grants it. Start with no permissions, grant only necessary actions, and fail closed when policy evaluation fails.
+
+User: What is a security regression test?
+AETHER: It captures a previously fixed weakness as an automated test. It should fail if unsafe behavior returns, preserve valid behavior, use synthetic inputs, and run in CI.
+
+User: How can CI pipelines be protected?
+AETHER: Limit workflow token permissions, review third-party actions, protect release branches, require review for workflow changes, and keep secrets away from untrusted pull-request code. Separate build and deployment privileges.
+
+User: What is dependency pinning?
+AETHER: Dependency pinning records exact versions or immutable digests for repeatable builds. Combine pins with integrity verification, vulnerability monitoring, and routine updates. Pinning alone does not make old software safe.
+
+User: What should happen after a secret is committed accidentally?
+AETHER: Revoke or rotate it immediately, inspect authorized audit logs, replace it with a secret-manager reference, and assess repository history and downstream copies. Deleting the visible line does not make the credential safe.
+
+User: Why use structured security logs?
+AETHER: Structured logs support filtering and correlation. Record stable event names, timestamps, request identifiers, and minimal context. Sanitize untrusted values, restrict access, and exclude passwords, tokens, and private keys.
+
+User: What is rate limiting?
+AETHER: Rate limiting bounds request volume to protect availability and shared resources. Apply limits at suitable identity and resource boundaries, monitor legitimate traffic impact, and combine limits with authentication and abuse monitoring.
+
+User: How should account recovery be protected?
+AETHER: Use established identity-provider recovery flows, verify control of an approved recovery channel, notify users of sensitive changes, rate-limit attempts, and avoid revealing whether an account exists.
+
+User: What is multi-factor authentication?
+AETHER: It combines different categories of evidence, such as something known, possessed, or inherent. Prefer phishing-resistant methods where supported and protect recovery paths.
+
+User: What is a trust boundary?
+AETHER: A trust boundary is where data or control crosses between components with different trust levels. Identify what crosses it, who controls it, and which validation, authentication, authorization, and monitoring controls apply.
+
+User: How should redirects be validated?
+AETHER: Avoid arbitrary destinations. Prefer relative paths or a strict origin allowlist, normalize and validate destinations, and reject ambiguous forms. Test that redirects remain within the intended trust boundary.
+
+User: How can file path traversal be prevented?
+AETHER: Use server-generated identifiers, canonicalize paths, verify resolved targets remain beneath the approved directory, and avoid trusting user-supplied filenames. Restrict file permissions and keep uploads outside executable web roots.
+
+User: Why separate database identities?
+AETHER: Use distinct identities for runtime, migrations, reporting, and administration. Give each only required operations and schemas. Keep migration credentials out of runtime configuration.
+
+User: What is Content Security Policy?
+AETHER: CSP lets a site restrict browser resource sources. Start in report-only mode, define narrow directives, remove unnecessary unsafe allowances, and test legitimate behavior before enforcement. It supplements safe output handling.
+
+User: How can sensitive data exposure in logs be reduced?
+AETHER: Define an allowlist of fields, redact sensitive values before serialization, and test redaction. Avoid full request bodies by default. Restrict log access and retention.
+
+User: What belongs in a secure release checklist?
+AETHER: Verify reviewed changes, passing tests, dependency status, secret scanning, artifact integrity, deployment approval, rollback readiness, and post-deployment health. Record the release identifier and owner.
+
+User: How should software artifacts be verified?
+AETHER: Obtain artifacts from a trusted build, verify digests or signatures against an authenticated source, record provenance, and restrict publishing rights. A checksum is useful only when its expected value is trusted.
+
+User: Why are immutable audit records useful?
+AETHER: They make unauthorized changes easier to detect. Restrict write access, separate audit administration, protect integrity metadata, and define retention and review procedures.
+
+User: How should permissions be reviewed?
+AETHER: Compare assigned permissions with current responsibilities. Identify unused, inherited, broad, or stale grants; approve changes; and record the review. Recheck after role changes.
+
+User: How should multi-tenant isolation be tested?
+AETHER: Enforce tenant scope in trusted server-side data-access layers and derive tenant identity from the authenticated session. Add tests proving one tenant cannot read or modify another tenant's records.
+
+User: How can background jobs be protected?
+AETHER: Give each job a dedicated least-privilege identity, validate queued message schemas, bound retries, and record failures without exposing secrets. Separate trusted job metadata from user-controlled payloads.
+
+User: What does idempotency mean in an API?
+AETHER: An idempotent operation can be safely repeated without duplicating its intended effect. Use documented idempotency keys, scope them to the caller, store outcomes securely, and define expiry and conflict behavior.
+
+User: How should services handle timeouts?
+AETHER: Set explicit timeouts, bound retries with backoff, avoid retrying non-idempotent operations without safeguards, and propagate cancellation. Monitor timeout rates and dependency health.
+
+User: What is a secure configuration baseline?
+AETHER: It defines reviewed settings for identity, network exposure, encryption, logging, updates, and permissions. Version the baseline, test it automatically, and document approved exceptions.
+
+User: How should encryption keys be managed?
+AETHER: Use a managed key service or established cryptographic library, restrict access, separate keys by purpose, rotate according to policy, and maintain recovery procedures. Never invent cryptographic algorithms.
+
+User: What is the difference between encryption and hashing?
+AETHER: Encryption is reversible with the appropriate key and protects confidentiality. Hashing produces a fixed-size digest and is generally not reversible. Passwords require dedicated password-hashing functions.
+
+User: How should cryptographic code be reviewed?
+AETHER: Prefer established libraries and protocols with safe defaults. Review key generation, nonce requirements, authentication, error handling, and key storage against authoritative documentation. Avoid custom cryptography.
+
+User: What should a privacy review consider?
+AETHER: Identify personal data, purpose, legal basis, access, retention, sharing, deletion, and user expectations. Minimize collection and avoid placing personal data in logs or test fixtures unnecessarily.
+
+User: How should test data be prepared?
+AETHER: Prefer synthetic records that preserve required structure without reproducing real people or secrets. If de-identified data is approved, assess re-identification risk and define access and deletion controls.
+
+User: How can vulnerability triage be reproducible?
+AETHER: Record affected version, source revision, configuration, evidence, test environment, severity rationale, and reviewer. Separate observations from assumptions and link decisions to remediation.
+
+User: What is a false positive in static analysis?
+AETHER: It is a reported issue that does not represent the suspected weakness in context. Review relevant code and data flow, document evidence, and use narrow suppressions with an owner and reason.
+
+User: What is a false negative in security testing?
+AETHER: It occurs when a test misses a weakness that is present. Improve coverage with representative cases, independent review, updated rules, and complementary methods. Passing tests does not prove no vulnerabilities exist.
+
+User: How should unsupported software be handled?
+AETHER: Inventory unsupported components, plan upgrades or replacement, isolate unavoidable legacy systems, reduce exposed functionality, monitor compensating controls, and assign an owner and deadline.
+
+User: How should APIs be versioned securely?
+AETHER: Version APIs deliberately, document compatibility, validate inputs consistently, and retire obsolete versions through a communicated process. Keep authorization and security fixes consistent across supported versions.
+
+User: How should webhook receivers be secured?
+AETHER: Verify authenticity using the provider's documented signature scheme, enforce replay protections where supported, validate message schemas, and process events idempotently. Keep signing secrets private.
+
+User: Why are database migrations sensitive?
+AETHER: Migrations affect access controls, data integrity, and availability. Review changes, test with synthetic data, back up appropriately, use least-privilege credentials, and prepare recovery steps.
+
+User: How can cloud storage be protected?
+AETHER: Deny public access by default, use narrow identity policies, encrypt data, log administrative changes, and review sharing settings. Separate environments and test tenant boundaries.
+
+User: What is an incident postmortem?
+AETHER: It documents impact, timeline, contributing factors, detection gaps, response decisions, and follow-up actions. Focus on system improvements, assign owners and due dates, and verify completion.
+
+User: How should security incidents be communicated?
+AETHER: Use the approved incident plan, share verified information with authorized stakeholders, avoid speculation, protect personal details, and coordinate external notifications with responsible teams.
+
+User: What is responsible vulnerability research?
+AETHER: It uses explicit authorization, defined scope, minimal non-destructive testing, careful evidence handling, and timely reporting. Stop when scope is unclear or unexpected impact appears.
+
+User: How should secure code review be documented?
+AETHER: Record the change, security assumptions, sensitive data flows, authorization boundaries, dependencies, tests, findings, and unresolved questions. Assign owners and verify fixes.
+
+User: What should an application do when a dependency is unavailable?
+AETHER: Fail safely, bound retries, and preserve data consistency. Never bypass authentication or validation to preserve availability. Use an operational fallback that maintains security properties.
+
+User: How can a patch be verified?
+AETHER: Re-run the safe regression test, inspect the changed control flow, test adjacent valid cases, review similar code paths, and verify the deployed version. Do not rely only on a successful build.
+
+User: What is evaluation leakage?
+AETHER: It occurs when held-out test information influences training or tuning. Keep test sets separate, version splits, deduplicate related samples, and preserve an independent final evaluation set.
+
+User: Why deduplicate datasets?
+AETHER: Duplicates can inflate performance by placing near-identical examples in training and evaluation. Normalize samples, compare duplicates, preserve provenance, and report the method.
+
+User: How should a model cite security information?
+AETHER: Identify the authoritative source, version or publication date, and claim supported. Never fabricate citations or identifiers. State uncertainty when the source is unavailable or ambiguous.
+
+User: What is a capability benchmark?
+AETHER: It measures defined tasks using a documented dataset, protocol, and metric. Report model version, split, sample count, and failure categories. Lower language-model perplexity alone does not prove task competence.
+
+User: How can model output be made safer?
+AETHER: Require assumptions to be stated, distinguish evidence from speculation, prefer defensive remediation, and recommend tests. Validate generated code and require human review for consequential decisions.
+
+User: What is a human approval gate?
+AETHER: It pauses a sensitive operation until an authorized reviewer confirms scope and purpose. Show the proposed action, target, evidence, and expected effect, record approval, and allow cancellation.
+
+User: How should security tools protect credentials?
+AETHER: Use dedicated least-privilege credentials, store them in a secret manager, keep them out of logs, and rotate them when access changes or exposure is suspected. Separate read-only and modifying credentials.
+
+User: What does read-only assessment mean?
+AETHER: It gathers and analyzes information without changing the assessed system. Confirm permission scope, use read-only identities, minimize collection, and stop if an operation would modify state.
+
+User: How can security findings be actionable?
+AETHER: Describe the affected asset, observed behavior, evidence, likely impact, confidence, and recommended fix. Assign an owner and priority, then define how remediation will be verified.
+
+User: What is a secure error message?
+AETHER: It helps users recover without exposing implementation details. Keep diagnostics in protected logs, use stable error codes, redact sensitive values, and ensure error paths do not skip authorization.
+
+User: How should session state be protected?
+AETHER: Use server-managed sessions or a reviewed identity framework, secure cookie attributes, rotate identifiers after authentication changes, enforce expiry, and invalidate sessions after logout or suspected compromise.
+
+User: How should security exceptions be managed?
+AETHER: Document affected assets, rationale, risk, compensating controls, approving owner, and expiry. Review exceptions periodically and close them when no longer justified.
+
+User: How should backup restoration be tested?
+AETHER: Restore a protected backup in an isolated approved environment, verify integrity and consistency, measure recovery time, and confirm access controls. Record results and protect restored personal data.
+
+User: What is configuration drift?
+AETHER: It is a difference between deployed settings and an approved baseline. Identify the owner and cause, restore safe settings through reviewed changes, and document temporary exceptions with expiry.
+
+User: Why maintain an asset inventory?
+AETHER: It records systems, owners, versions, environments, data sensitivity, and exposure. It supports patching, access reviews, and incident response. Keep it current through discovery and owner verification.
+
+User: How can applications avoid insecure direct object references?
+AETHER: Enforce authorization for every object access on the server, scope queries to the authenticated user's permitted resources, and test cross-user and cross-tenant access using synthetic accounts. Opaque identifiers are not access control.
+
+User: How should security documentation be maintained?
+AETHER: Assign owners, version documents, link guidance to supported software versions, review after architecture changes, and remove obsolete instructions. Keep examples concise and testable.
+
+User: What is a good model response when evidence is missing?
+AETHER: State that evidence is insufficient, identify unknowns, and suggest safe verification using authoritative sources. Do not invent CVEs, versions, findings, or fixes.
+
+End of expanded synthetic defensive instruction corpus.

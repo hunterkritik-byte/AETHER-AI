@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       steps:
-        description: Training steps for the small CPU starter experiment (1-5000)
+        description: Training steps for the larger CPU research experiment (1-10000)
         required: true
-        default: "1000"
+        default: "5000"
         type: string
 
 permissions:
@@ -45,7 +45,7 @@ jobs:
           case "$TRAIN_STEPS" in
             ''|*[!0-9]*) echo "steps must be an integer"; exit 1 ;;
           esac
-          if [ "$TRAIN_STEPS" -lt 1 ] || [ "$TRAIN_STEPS" -gt 5000 ]; then
+          if [ "$TRAIN_STEPS" -lt 1 ] || [ "$TRAIN_STEPS" -gt 10000 ]; then
             echo "steps must be between 1 and 5000"; exit 1
           fi
 
@@ -68,14 +68,17 @@ jobs:
             --dataset data/seed/defensive_instructions.txt \
             --steps "$TRAIN_STEPS" \
             --batch-size 8 \
-            --context-length 128 \
-            --embedding-dim 64 \
+            --grad-accum-steps 2 \
+            --context-length 256 \
+            --embedding-dim 128 \
             --num-heads 4 \
-            --num-layers 2 \
+            --num-layers 4 \
             --dropout 0.1 \
+            --learning-rate 0.0002 \
+            --warmup-steps 200 \
             --seed 42 \
-            --log-interval 100 \
-            --eval-batches 5 \
+            --log-interval 250 \
+            --eval-batches 10 \
             --device cpu \
             --output artifacts/aether-defensive-starter.pt
 
@@ -106,9 +109,9 @@ jobs:
               "dataset_manifest": "data/seed/manifest.json",
               "source_commit": os.environ["SOURCE_COMMIT"],
               "training_steps": int(os.environ["TRAIN_STEPS"]),
-              "model_scale": "small CPU starter experiment",
+              "model_scale": "4-layer 128-dimensional CPU research experiment",
               "limitations": [
-                  "Synthetic starter corpus only; not a production cybersecurity model.",
+                  "Expanded synthetic defensive corpus only; not a production cybersecurity model.",
                   "Next-token perplexity is not a cybersecurity capability benchmark.",
                   "A larger licensed dataset and broader task-specific evaluation are required."
               ]
