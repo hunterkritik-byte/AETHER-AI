@@ -40,7 +40,7 @@ jobs:
 
       - name: Validate training budget
         env:
-          TRAIN_STEPS: ${{ inputs.steps || '1000' }}
+          TRAIN_STEPS: ${{ inputs.steps || '5000' }}
         run: |
           case "$TRAIN_STEPS" in
             ''|*[!0-9]*) echo "steps must be an integer"; exit 1 ;;
@@ -61,7 +61,7 @@ jobs:
 
       - name: Train AETHER from random initialization
         env:
-          TRAIN_STEPS: ${{ inputs.steps || '1000' }}
+          TRAIN_STEPS: ${{ inputs.steps || '5000' }}
         run: |
           mkdir -p artifacts
           aether-train \
@@ -95,7 +95,7 @@ jobs:
 
       - name: Write experiment metadata
         env:
-          TRAIN_STEPS: ${{ inputs.steps || '1000' }}
+          TRAIN_STEPS: ${{ inputs.steps || '5000' }}
           SOURCE_COMMIT: ${{ github.sha }}
         run: |
           python - <<'PY'
