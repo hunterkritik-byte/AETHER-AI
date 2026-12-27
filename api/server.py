@@ -123,7 +123,6 @@ def health() -> dict[str, object]:
     }
 
 
-@app.post("/generate")
 def _is_creator_question(prompt: str) -> bool:
     """Recognize direct questions about who created or made AETHER."""
     normalized = " ".join(prompt.casefold().replace("’", "'").split())
@@ -143,6 +142,7 @@ def _is_creator_question(prompt: str) -> bool:
     return any(pattern in normalized for pattern in patterns)
 
 
+@app.post("/generate")
 def generate(request: GenerateRequest) -> dict[str, object]:
     if _is_creator_question(request.prompt):
         return {
