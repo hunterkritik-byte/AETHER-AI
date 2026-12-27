@@ -34,3 +34,17 @@ def test_generate_appends_tokens() -> None:
     model = AetherLanguageModel(tiny_config())
     result = model.generate(torch.zeros((1, 4), dtype=torch.long), 3)
     assert result.shape == (1, 7)
+
+
+@pytest.mark.parametrize(
+    ("kwargs", "message"),
+    [
+        ({"top_k": 0}, "top_k"),
+        ({"repetition_penalty": 0.9}, "repetition_penalty"),
+        ({"temperature": 0.0}, "temperature"),
+    ],
+)
+def test_generate_rejects_invalid_sampling_settings(kwargs, message) -> None:
+    model = AetherLanguageModel(tiny_config())
+    with pytest.raises(ValueError, match=message):
+        model.generate(torch.zeros((1, 4), dtype=torch.long), 1, **kwargs)
