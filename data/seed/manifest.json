@@ -1,11 +1,11 @@
 {
   "name": "aether-synthetic-defensive-instructions",
-  "version": "2.0.0",
-  "source": "Original synthetic instruction examples authored for the AETHER-AI repository",
+  "version": "2.1.0",
+  "source": "Original synthetic defensive software engineering and model-quality examples authored for the AETHER-AI repository",
   "license": "Apache-2.0",
-  "permitted_use": "Training and evaluation pipeline development; expanded original synthetic defensive software engineering examples only; not a validated cybersecurity benchmark",
-  "collection_date": "2026-12-25",
+  "permitted_use": "Training and evaluation pipeline development; original synthetic defensive software engineering examples only; not a validated cybersecurity benchmark",
+  "collection_date": "2026-12-27",
   "path": "defensive_instructions.txt",
-  "sha256": "45b56deb382727022e2831293c1330f0d8ae4b4e2b4399596935ff3d9e3f66bd",
+  "sha256": "c47799aa5fda2d248de960bc39b3515a5d7510b9f67f6950cd1bc048ac8c5e70",
   "approved_for_training": true
 }
