@@ -163,7 +163,12 @@ def generate(request: GenerateRequest) -> dict[str, object]:
                 "Check /healthz for model_status and load_error."
             ),
         )
-    prompt_ids = _tokenizer.encode(request.prompt)
+
+    # Training examples use the "User: ... / AETHER:" dialogue format.
+    # Match that format at inference time; feeding a bare prompt creates a
+    # train/serve mismatch and asks the model to continue from an unseen prefix.
+    formatted_prompt = f"\nUser: {request.prompt.strip()}\nAETHER:"
+    prompt_ids = _tokenizer.encode(formatted_prompt)
     if not prompt_ids:
         raise HTTPException(status_code=422, detail="Prompt must not be empty.")
     device = next(_model.parameters()).device
@@ -179,7 +184,7 @@ def generate(request: GenerateRequest) -> dict[str, object]:
             )
         completion_ids = generated[0, len(prompt_ids) :].tolist()
         return {
-            "text": _tokenizer.decode(completion_ids),
+            "text": _tokenizer.decode(completion_ids).strip(),
             "model": "AETHER",
             "model_version": "aether-defensive-starter",
             "prompt_tokens": len(prompt_ids),
@@ -192,3 +197,4 @@ def generate(request: GenerateRequest) -> dict[str, object]:
         }
     except (RuntimeError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
+}
