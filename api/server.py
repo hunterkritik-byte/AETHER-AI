@@ -144,6 +144,8 @@ def generate(request: GenerateRequest) -> dict[str, object]:
                 tokens,
                 request.max_new_tokens,
                 temperature=request.temperature,
+                top_k=40,
+                repetition_penalty=1.08,
             )
         completion_ids = generated[0, len(prompt_ids) :].tolist()
         return {
