@@ -129,6 +129,7 @@ class AetherLanguageModel(nn.Module):
         if repetition_penalty < 1.0:
             raise ValueError("repetition_penalty must be at least 1.0")
         was_training = self.training
+        prompt_length = token_ids.size(1)
         self.eval()
         try:
             for _ in range(max_new_tokens):
@@ -138,7 +139,13 @@ class AetherLanguageModel(nn.Module):
 
                 if repetition_penalty > 1.0:
                     for batch_index in range(token_ids.size(0)):
-                        seen = torch.unique(token_ids[batch_index])
+                        # Penalize only tokens generated in this completion.
+                        # Penalizing prompt bytes suppresses common letters and
+                        # spaces in a byte-level model, severely damaging fluency.
+                        generated_ids = token_ids[batch_index, prompt_length:]
+                        if generated_ids.numel() == 0:
+                            continue
+                        seen = torch.unique(generated_ids)
                         seen_logits = next_token_logits[batch_index, seen]
                         next_token_logits[batch_index, seen] = torch.where(
                             seen_logits > 0,
