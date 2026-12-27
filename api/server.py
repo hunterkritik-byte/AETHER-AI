@@ -197,4 +197,3 @@ def generate(request: GenerateRequest) -> dict[str, object]:
         }
     except (RuntimeError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
-}
