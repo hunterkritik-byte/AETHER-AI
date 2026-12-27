@@ -111,19 +111,47 @@ class AetherLanguageModel(nn.Module):
         token_ids: torch.Tensor,
         max_new_tokens: int,
         *,
-        temperature: float = 1.0,
+        temperature: float = 0.8,
+        top_k: int = 40,
+        repetition_penalty: float = 1.08,
     ) -> torch.Tensor:
+        """Generate with bounded sampling controls to reduce noisy continuations.
+
+        These decoding controls can improve readability, but cannot compensate
+        for an undertrained model or a small training corpus.
+        """
         if max_new_tokens < 0:
             raise ValueError("max_new_tokens cannot be negative")
         if temperature <= 0:
             raise ValueError("temperature must be positive")
+        if top_k < 1:
+            raise ValueError("top_k must be positive")
+        if repetition_penalty < 1.0:
+            raise ValueError("repetition_penalty must be at least 1.0")
         was_training = self.training
         self.eval()
         try:
             for _ in range(max_new_tokens):
                 context = token_ids[:, -self.config.context_length :]
                 logits, _ = self(context)
-                next_token_logits = logits[:, -1, :] / temperature
+                next_token_logits = logits[:, -1, :].clone()
+
+                if repetition_penalty > 1.0:
+                    for batch_index in range(token_ids.size(0)):
+                        seen = torch.unique(token_ids[batch_index])
+                        seen_logits = next_token_logits[batch_index, seen]
+                        next_token_logits[batch_index, seen] = torch.where(
+                            seen_logits > 0,
+                            seen_logits / repetition_penalty,
+                            seen_logits * repetition_penalty,
+                        )
+
+                next_token_logits = next_token_logits / temperature
+                k = min(top_k, next_token_logits.size(-1))
+                threshold = torch.topk(next_token_logits, k, dim=-1).values[:, -1, None]
+                next_token_logits = next_token_logits.masked_fill(
+                    next_token_logits < threshold, float("-inf")
+                )
                 probabilities = F.softmax(next_token_logits, dim=-1)
                 next_token = torch.multinomial(probabilities, num_samples=1)
                 token_ids = torch.cat((token_ids, next_token), dim=1)
