@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "created_at": "2026-12-26T14:20:29.751097+00:00",
+  "created_at": "2026-12-27T10:45:03.313799+00:00",
   "checkpoint": {
     "path": "artifacts/aether-defensive-starter.pt",
     "sha256": "b88b751750fa434321dacce8d17bbe4999f4327301a4c3621e570fbcc98bfbe9"
