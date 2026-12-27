@@ -36,7 +36,8 @@ def main() -> None:
 
     tokens = torch.tensor([prompt_ids], dtype=torch.long, device=device)
     generated = model.generate(
-        tokens, args.max_new_tokens, temperature=args.temperature
+        tokens, args.max_new_tokens, temperature=args.temperature,
+        repetition_penalty=1.0,
     )
     print(tokenizer.decode(generated[0].tolist()))
 
