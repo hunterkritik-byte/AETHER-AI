@@ -3,7 +3,7 @@
   "training_from_scratch": true,
   "pretrained_weights": false,
   "dataset_manifest": "data/seed/manifest.json",
-  "source_commit": "09501dcb0bcfefbc98c55cb32532fec0e59a25c9",
+  "source_commit": "4dd21d6057612d933cc04a08ec963312cb0ff77d",
   "training_steps": 5000,
   "model_scale": "4-layer 128-dimensional CPU research experiment",
   "limitations": [
