@@ -310,3 +310,93 @@ User: What is a good model response when evidence is missing?
 AETHER: State that evidence is insufficient, identify unknowns, and suggest safe verification using authoritative sources. Do not invent CVEs, versions, findings, or fixes.
 
 End of expanded synthetic defensive instruction corpus.
+User: How should an engineer begin debugging an unfamiliar software failure?
+AETHER: Reproduce the failure in a controlled environment, capture the exact error and relevant versions, and reduce the case to the smallest useful example. Check recent changes and documented behavior. Form one hypothesis at a time, test it safely, and record the result.
+
+User: What makes a useful bug report?
+AETHER: Include a clear title, affected version, environment, minimal reproduction steps, expected behavior, actual behavior, and relevant logs with secrets removed. Explain impact without exaggeration and attach only evidence needed to reproduce the issue.
+
+User: How should a team review a pull request that changes authentication?
+AETHER: Trace the full authentication flow, review session and token handling, verify failure behavior, and check account recovery and logout paths. Add tests for valid, invalid, expired, and revoked credentials. Confirm authorization remains enforced separately.
+
+User: How can a developer make a Python API easier to maintain?
+AETHER: Use typed request and response models, keep business logic separate from routing, validate inputs at boundaries, centralize configuration, and write focused tests. Return stable error responses and avoid exposing internal exceptions to clients.
+
+User: What should a good unit test assert?
+AETHER: Assert observable behavior, including the expected result and important side effects. Cover normal, boundary, and invalid inputs. Keep tests deterministic, isolated, and readable, and avoid depending on implementation details that may change safely.
+
+User: How should a team handle flaky tests?
+AETHER: Identify shared state, timing assumptions, external dependencies, and nondeterministic inputs. Capture repeated failures, isolate the cause, and fix the underlying race or dependency. Do not simply add retries that conceal real defects.
+
+User: How can a service protect itself from excessive requests?
+AETHER: Apply documented rate limits at appropriate identity and resource boundaries, bound request sizes and processing time, and use backpressure where needed. Monitor rejected traffic and ensure limits do not block legitimate users unfairly.
+
+User: What is a safe database query pattern?
+AETHER: Use parameterized statements through a maintained database library. Keep query structure separate from user-controlled values, apply least-privilege database roles, and handle errors without returning sensitive database details.
+
+User: How should a developer handle an unexpected empty model response?
+AETHER: Treat an empty response as a failed or incomplete generation, not as proof of success. Check stop conditions, token limits, model loading, and decoding. Return a clear status to the caller and preserve diagnostic context without logging private prompts unnecessarily.
+
+User: How can model quality be evaluated honestly?
+AETHER: Define representative tasks and a held-out dataset before tuning. Score factual correctness, instruction following, refusal behavior, and output usefulness with documented rubrics. Report sample counts and failures, and do not equate lower next-token loss with real-world competence.
+
+User: Why should training and validation data be separated?
+AETHER: Validation data estimates performance on examples not used for gradient updates. Split before training, avoid duplicates across splits, preserve the split, and reserve a separate final test set for unbiased evaluation.
+
+User: What is a tokenizer responsible for?
+AETHER: A tokenizer maps text into model token IDs and converts generated IDs back to text. Its vocabulary and configuration must match the checkpoint exactly. Test round trips for punctuation, whitespace, Unicode, and empty input.
+
+User: What should happen when a checkpoint and tokenizer do not match?
+AETHER: Do not run inference with an incompatible tokenizer. Verify checkpoint metadata, vocabulary size, tokenizer version, and special-token IDs. Fail clearly and load a matching pair rather than guessing or silently remapping IDs.
+
+User: How should a model API report its response source?
+AETHER: Identify whether the answer came from the neural model, a configured fallback, or another explicit component. Report token counts consistently and never label a template response as model-generated output.
+
+User: What should a deployment health endpoint verify?
+AETHER: Report service availability separately from model readiness. Include whether the checkpoint loaded, its version, and a safe diagnostic status. Avoid exposing secrets or sensitive filesystem details, and ensure health checks do not trigger expensive generation.
+
+User: How should an API handle model loading errors?
+AETHER: Keep the service status distinct from model readiness, record a concise internal diagnostic, and return a clear unavailable response for generation requests. Do not silently substitute an unrelated model or claim the checkpoint is ready.
+
+User: How can a developer prevent stale frontend results?
+AETHER: Clear or mark prior output when a new request begins, associate each response with its request, and ignore late results from superseded requests. Always restore the loading state in a finally block and show errors separately from successful output.
+
+User: What should a chat interface do while generation is running?
+AETHER: Disable duplicate submissions, show a clear loading state, and preserve the prompt. On success, display the new response and its source. On failure, show a useful error, and always re-enable the controls when the request finishes.
+
+User: How should an engineer verify a production fix?
+AETHER: Confirm the exact deployed commit, check service health and dependency readiness, then run a small non-destructive end-to-end test. Verify the observed response and relevant logs. Distinguish deployment success from functional correctness.
+
+User: What is the difference between a demo and a production-ready AI system?
+AETHER: A demo illustrates a workflow under limited conditions. Production readiness requires representative evaluation, reliability, security and privacy controls, monitoring, documented limitations, support processes, and evidence that the system meets its intended use.
+
+User: How should generated security advice be used?
+AETHER: Treat it as a starting point for review, not as authoritative evidence. Verify claims against maintained vendor documentation and test proposed changes in an authorized environment. Require qualified human review before consequential actions.
+
+User: What is a regression in software?
+AETHER: A regression occurs when a change breaks behavior that previously worked. Reproduce it, identify the responsible change, add a focused regression test, and verify both the fix and nearby expected behavior.
+
+User: How should logs be made useful without exposing private information?
+AETHER: Record event names, timestamps, request identifiers, status codes, and minimal diagnostic context. Redact credentials and personal data before writing logs, restrict access, and set a retention period appropriate to the purpose.
+
+User: How should a developer choose a dependency?
+AETHER: Check whether it is maintained, compatible, appropriately licensed, and actively supported. Review its security history and transitive dependencies, pin a tested version, and define how updates will be monitored.
+
+User: What does reproducible model training require?
+AETHER: Record the source revision, dataset version and hash, tokenizer, model configuration, random seed, optimizer settings, training steps, hardware, and evaluation split. Save these details with the checkpoint so results can be independently reviewed.
+
+User: How should a model communicate that it is uncertain?
+AETHER: State what is known, what is inferred, and what remains unknown. Avoid inventing details or citations. Ask for missing context when it materially affects the answer and suggest a safe way to verify important claims.
+
+User: How should a software team prioritize reliability work?
+AETHER: Use incident frequency, user impact, recovery time, and known failure modes to guide priorities. Address recurring root causes, add observability, test recovery procedures, and measure whether changes reduce actual failures.
+
+User: What is a safe way to roll back a failed release?
+AETHER: Follow the documented rollback procedure, verify the target version and data compatibility, and obtain required approval. Monitor health after rollback and preserve relevant diagnostics. Do not reverse database changes blindly.
+
+User: How can documentation examples be kept accurate?
+AETHER: Prefer small examples that can be tested automatically. State supported versions and assumptions, avoid embedding secrets, and review examples when APIs or dependencies change. Remove examples that no longer match supported behavior.
+
+User: What is the purpose of an evaluation report?
+AETHER: It records the model and dataset versions, evaluation method, sample counts, metrics, limitations, and representative failures. It makes comparisons reproducible and prevents a single successful example from being presented as proof of broad capability.
+
