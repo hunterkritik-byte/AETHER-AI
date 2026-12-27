@@ -92,7 +92,11 @@ send.addEventListener("click",async()=>{
  try{
   const res=await fetch(API_BASE+"/generate",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:promptBox.value,max_new_tokens:64,temperature:0.8})});
   const data=await res.json().catch(()=>({}));
-  if(!res.ok)throw Error(data.detail||("Backend returned HTTP "+res.status));
+  if(!res.ok){
+   const detail=data.detail;
+   const message=typeof detail==="string"?detail:Array.isArray(detail)?detail.map(item=>item.msg||JSON.stringify(item)).join("; "):detail?JSON.stringify(detail):("Backend returned HTTP "+res.status);
+   throw Error(message);
+  }
   if(typeof data.text!=="string")throw Error("Backend returned an invalid response.");
   responseBox.textContent=data.text||"(The model returned an empty continuation.)";
   statusBox.textContent="Response received from AETHER · "+data.generated_tokens+" generated tokens. "+(data.warning||"");
