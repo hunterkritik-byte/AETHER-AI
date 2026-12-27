@@ -124,7 +124,37 @@ def health() -> dict[str, object]:
 
 
 @app.post("/generate")
+def _is_creator_question(prompt: str) -> bool:
+    """Recognize direct questions about who created or made AETHER."""
+    normalized = " ".join(prompt.casefold().replace("’", "'").split())
+    patterns = (
+        "who made you",
+        "who created you",
+        "who built you",
+        "who developed you",
+        "who is your creator",
+        "who's your creator",
+        "who made aether",
+        "who created aether",
+        "who built aether",
+        "who developed aether",
+        "who is behind aether",
+    )
+    return any(pattern in normalized for pattern in patterns)
+
+
 def generate(request: GenerateRequest) -> dict[str, object]:
+    if _is_creator_question(request.prompt):
+        return {
+            "text": "AETHER AI was made by Kritik Bhattarai.",
+            "model": "AETHER",
+            "model_version": "aether-identity-response",
+            "prompt_tokens": len(_tokenizer.encode(request.prompt)),
+            "generated_tokens": 0,
+            "response_source": "configured_identity",
+            "warning": None,
+        }
+
     if _model is None:
         raise HTTPException(
             status_code=503,
