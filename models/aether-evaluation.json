@@ -1,13 +1,13 @@
 {
   "schema_version": 1,
-  "created_at": "2026-12-27T12:13:33.879127+00:00",
+  "created_at": "2026-12-28T12:04:15.496092+00:00",
   "checkpoint": {
     "path": "artifacts/aether-defensive-starter.pt",
-    "sha256": "636bb1c215fa63927b9e3889c9bd46a4d9196fe148186b8ab2bfb203d0713ab9"
+    "sha256": "b1141353ec1921723e080f10712eeab3374cf32b9cd26e2df9ae7ccd3bb0ca7f"
   },
   "dataset": {
     "path": "data/seed/defensive_instructions.txt",
-    "sha256": "45b56deb382727022e2831293c1330f0d8ae4b4e2b4399596935ff3d9e3f66bd",
+    "sha256": "f76417dd9725ab5ea5fbe1304e58e9bc24a498dcc886f0cbd3a668b112e3a1fa",
     "validation_tokens_sampled": 20480
   },
   "model_config": {
@@ -37,8 +37,8 @@
     "batches": 10,
     "seed": 42,
     "batch_size": 8,
-    "mean_cross_entropy": 2.161093592643738,
-    "perplexity": 8.680625537811537,
+    "mean_cross_entropy": 2.2153972864151,
+    "perplexity": 9.16504953809013,
     "device": "cpu"
   },
   "limitations": [
