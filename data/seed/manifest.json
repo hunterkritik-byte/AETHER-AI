@@ -6,6 +6,6 @@
   "permitted_use": "Training and evaluation pipeline development; original synthetic defensive software engineering examples only; not a validated cybersecurity benchmark",
   "collection_date": "2026-12-27",
   "path": "defensive_instructions.txt",
-  "sha256": "da151264ffcec689471adb3d98f69b14310e39bc11b132505d3267ab7b92ee2f",
+  "sha256": "f76417dd9725ab5ea5fbe1304e58e9bc24a498dcc886f0cbd3a668b112e3a1fa",
   "approved_for_training": true
 }
